@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности | Ателье Оренбург</title>
+
+    <meta name="description" content="Политика конфиденциальности сайта Ателье | Оренбург">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ШАПКА (такая же, как на главной) -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">Ателье<span class="logo__sep" aria-hidden="true">·</span>Оренбург</a>
+
+            <nav class="nav">
+                <button class="nav__close" id="closeMenuBtn" aria-label="Закрыть меню">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <a href="index.html#services" class="nav__link">Услуги</a>
+                <a href="index.html#price" class="nav__link">Прайс</a>
+                <a href="reviews.html" class="nav__link">Отзывы</a>
+                <button class="nav__link nav__link--button" id="openFaqBtn" type="button">Вопросы</button>
+                <a href="index.html#contacts" class="nav__link">Контакты</a>
+            </nav>
+
+            <div class="header__right">
+                <a href="tel:8-922-621-45-35" class="header__phone" aria-label="Позвонить 8-922-621-45-35">
+                    <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span class="header__phone-text">8-922-621-45-35</span>
+                </a>
+
+                <button class="burger" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- МОДАЛКА FAQ (та же, что на главной — чтобы кнопка "Вопросы" работала) -->
+    <div class="modal" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+        <div class="modal__overlay" id="faqModalOverlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="closeFaqBtn" aria-label="Закрыть окно">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <h2 class="modal__title" id="faqModalTitle">Частые вопросы</h2>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Сколько времени занимает ремонт или пошив?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Простой ремонт (подшить брюки, заменить молнию) — <strong>1–3 дня</strong>. Сложный пошив на заказ — <strong>от 5 до 14 дней</strong>, в зависимости от ткани и сложности. Точный срок называем после осмотра вещи.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Можно ли принести свою ткань?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Да, конечно! Работаем как с вашей тканью, так и с нашей. Если ткани не хватит — подскажем, где докупить, и поможем подобрать по цвету и фактуре.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Нужно ли записываться заранее?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Запись не обязательна — можно прийти в рабочее время без звонка. Но если у вас сложный заказ или вы хотите обсудить пошив заранее — лучше позвонить или написать, чтобы мастер был свободен.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Чистите ли вы синтетические подушки?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Нет, мы работаем <strong>только с пуховыми и перьевыми подушками</strong>. Синтетические наполнители не поддаются нашей технологии реставрации — приносим извинения.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Даёте ли гарантию на работу?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Да. Если в течение <strong>14 дней</strong> после получения вещи вы обнаружите дефект по нашей вине (распустился шов, отошла подкладка) — исправим бесплатно.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Можно ли заказать пошив по фото из интернета?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Да, присылайте фото — мы оценим сложность, подберём ткань и назовём цену. Чем больше деталей на фото, тем точнее будет результат.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Что делать, если после пошива вещь не подошла?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Приходите — примерка и корректировка <strong>входят в стоимость</strong>. Мы не успокоимся, пока вещь не сядет идеально.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Работаете ли вы в выходные?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer"><strong>Воскресенье — выходной.</strong> В субботу работаем с 11:00 до 17:00 как и в будние дни. Если вам удобно только в воскресенье — напишите, иногда можем договориться об индивидуальном времени.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТЕНТ ПОЛИТИКИ -->
+    <section class="legal-page">
+        <div class="container">
+            <h1 class="section-title">Политика конфиденциальности</h1>
+
+            <div class="legal-content">
+                <p>Настоящая Политика конфиденциальности действует в отношении сайта <strong>Ателье | Оренбург</strong> (далее — Сайт), расположенного по адресу <strong>atelier-orenburg.ru</strong>. Она описывает, какие данные мы собираем, зачем и как защищаем.</p>
+
+                <h2>1. Какие данные мы собираем</h2>
+
+                <h3>1.1. Данные, которые вы предоставляете сами</h3>
+                <ul>
+                    <li><strong>Имя</strong> — при оставлении отзыва на сайте или обращении в мессенджерах (MAX, ВКонтакте)</li>
+                    <li><strong>Текст отзыва и оценка</strong> — при публикации отзыва на сайте</li>
+                    <li><strong>Фотография</strong> — при прикреплении фото к отзыву (опционально)</li>
+                    <li><strong>Телефон</strong> — при звонке или переписке в мессенджерах</li>
+                    <li><strong>Описание задачи</strong> — при обсуждении заказа (ткань, сроки, мерки)</li>
+                    <li><strong>Имя, телефон, удобное время для звонка и комментарий</strong> — при оставлении заявки на обратный звонок</li>
+                </ul>
+
+                <h3>1.2. Данные, которые собираются автоматически</h3>
+                <ul>
+                    <li><strong>Техническая информация о посещении</strong> — дата и время визита, страница, с которой вы пришли (referrer)</li>
+                    <li><strong>Анонимный идентификатор посетителя</strong> — случайный номер, который хранится только в вашем браузере (localStorage). Он нужен, чтобы не считать одно и то же посещение дважды</li>
+                    <li><strong>Тип устройства и браузер</strong> — для корректного отображения сайта</li>
+                </ul>
+                <p><em>Мы не собираем IP-адреса, cookies сторонних сервисов и не передаём данные третьим лицам для рекламы.</em></p>
+
+                <h2>2. Зачем мы собираем данные</h2>
+                <ul>
+                    <li><strong>Имя, телефон, описание задачи</strong> — чтобы связаться с вами, обсудить заказ и выполнить работу</li>
+                    <li><strong>Отзывы и фото</strong> — чтобы помочь другим клиентам принять решение. Публикуются только с вашего согласия (факт отправки отзыва = согласие)</li>
+                    <li><strong>Техническая статистика</strong> — чтобы понимать, сколько людей заходит на сайт, какие страницы популярны, и улучшать работу сайта</li>
+                </ul>
+
+                <h2>3. Где хранятся данные</h2>
+                <ul>
+                    <li>Отзывы и настройки сайта — в облачной базе данных <strong>Supabase</strong> (серверы в ЕС)</li>
+                    <li>Фото к отзывам — в облачном хранилище <strong>Supabase Storage</strong></li>
+                    <li>Анонимный идентификатор посетителя — только в вашем браузере (localStorage). Мы его не видим и не храним у себя</li>
+                    <li>Переписка в мессенджерах — на серверах соответствующих сервисов (MAX, ВКонтакте)</li>
+                    <li><strong>Заявки на обратный звонок</strong> — чтобы перезвонить в удобное для вас время и обсудить задачу</li>
+                </ul>
+
+                <h2>4. Кому мы передаём данные</h2>
+                <p>Мы <strong>не продаём и не передаём</strong> ваши данные третьим лицам, кроме случаев:</p>
+                <ul>
+                    <li>Курьерским службам (Почта России, СДЭК) — только имя, телефон и адрес, если вы заказали отправку готового изделия по России</li>
+                    <li>По требованию закона — в случаях, предусмотренных законодательством РФ</li>
+                </ul>
+
+                <h2>5. Отзывы на сайте</h2>
+                <p>Когда вы оставляете отзыв, вы соглашаетесь на его публикацию на сайте. Отзыв включает:</p>
+                <ul>
+                    <li>Ваше имя (можно использовать псевдоним)</li>
+                    <li>Текст отзыва</li>
+                    <li>Оценку от 1 до 5 звёзд</li>
+                    <li>Фотографию (если вы её прикрепили)</li>
+                </ul>
+                <p>Мы оставляем за собой право модерировать отзывы: удалять оскорбления, спам и нерелевантный контент. Вы можете в любой момент попросить нас удалить ваш отзыв — напишите нам в MAX или ВКонтакте.</p>
+
+                <h2>6. Аналитика посещений</h2>
+                <p>Для понимания активности сайта мы используем собственную систему аналитики (не Яндекс.Метрику и не Google Analytics):</p>
+                <ul>
+                    <li>Посещение засчитывается, если вы пробыли на сайте более 1 секунды</li>
+                    <li>Повторные заходы в течение 30 минут считаются одним визитом</li>
+                    <li>Мы видим только обезличенную статистику: сколько людей зашло, с какой страницы, откуда пришли</li>
+                    <li>Мы <strong>не видим</strong>, кто конкретно зашёл, и не связываем визиты с личностями</li>
+                </ul>
+
+                <h2>7. Ваши права</h2>
+                <ul>
+                    <li><strong>Узнать</strong>, какие ваши данные мы храним — напишите нам</li>
+                    <li><strong>Исправить</strong> неточные данные — напишите нам</li>
+                    <li><strong>Удалить</strong> ваши данные (отзыв, фото, переписку) — напишите нам</li>
+                    <li><strong>Отозвать согласие</strong> на обработку данных — напишите нам</li>
+                </ul>
+                <p>Для реализации любого из прав напишите нам в MAX или ВКонтакте (контакты в подвале сайта) или позвоните.</p>
+
+                <h2>8. Безопасность</h2>
+                <p>Мы принимаем разумные меры для защиты ваших данных:</p>
+                <ul>
+                    <li>Сайт работает по защищённому протоколу HTTPS</li>
+                    <li>Доступ к базе данных защищён паролем и правилами разграничения прав</li>
+                    <li>Фото в отзывах хранятся в изолированном хранилище с ограниченным доступом</li>
+                </ul>
+
+                <h2>9. Изменения политики</h2>
+                <p>Мы можем обновлять эту политику. Актуальная версия всегда доступна на этой странице. Дата последнего обновления указана внизу.</p>
+
+                <p class="legal-date">Дата последнего обновления: 17 декабря 2026 г.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ (чистый) -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid" style="grid-template-columns: 1fr;">
+            <div class="footer__col">
+                <a href="index.html" class="footer__logo">Ателье<span class="logo__sep">·</span>Оренбург</a>
+                <p class="footer__tagline">Пошив и ремонт одежды.<br>Фабрика идей в Оренбурге.</p>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copyright">© <span id="current-year">2026</span> Ателье | Оренбург. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- МИНИ-СКРИПТЫ ДЛЯ ЭТОЙ СТРАНИЦЫ -->
+    <script>
+        // ===== ДИНАМИЧЕСКИЙ ГОД =====
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // ===== БУРГЕР-МЕНЮ =====
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        if (burger && nav) {
+            const closeMenu = () => {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+                document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+            });
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+            nav.querySelectorAll('.nav__link').forEach(link => link.addEventListener('click', closeMenu));
+        }
+
+        // ===== МОДАЛКА FAQ =====
+        const faqModal = document.getElementById('faqModal');
+        const openFaqBtn = document.getElementById('openFaqBtn');
+        const closeFaqBtn = document.getElementById('closeFaqBtn');
+        const faqModalOverlay = document.getElementById('faqModalOverlay');
+
+        function openFaqModal() {
+            if (faqModal) {
+                faqModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeFaqModal() {
+            if (faqModal) {
+                faqModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        if (openFaqBtn) openFaqBtn.addEventListener('click', openFaqModal);
+        if (closeFaqBtn) closeFaqBtn.addEventListener('click', closeFaqModal);
+        if (faqModalOverlay) faqModalOverlay.addEventListener('click', closeFaqModal);
+
+        // ===== АККОРДЕОН В FAQ =====
+        document.querySelectorAll('.accordion__header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                if (!content) return;
+                const isActive = content.classList.toggle('active');
+                header.setAttribute('aria-expanded', isActive);
+                const icon = header.querySelector('.accordion__icon');
+                if (icon) icon.textContent = isActive ? '−' : '+';
+            });
+        });
+
+        // ===== ЗАКРЫТИЕ ПО ESCAPE =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (nav && nav.classList.contains('active')) {
+                    burger.classList.remove('active');
+                    nav.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+                if (faqModal && faqModal.classList.contains('active')) {
+                    closeFaqModal();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

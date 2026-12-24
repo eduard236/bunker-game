@@ -3,276 +3,710 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Бункер - Постапокалипсис</title>
+    <title>Ателье | Оренбург — пошив и ремонт одежды</title>
+
+    <!-- SEO мета-теги -->
+    <meta name="description" content="Ателье в Оренбурге — пошив и ремонт одежды, реставрация подушек, замена молний. Ул. Братьев Башиловых, 9. Тел. 8-967-775-34-73">
+    <meta name="keywords" content="ателье Оренбург, пошив одежды, ремонт одежды, реставрация подушек, замена молний, пошив белья">
+
+    <!-- Open Graph для соцсетей -->
+    <meta property="og:title" content="Ателье | Оренбург — пошив и ремонт одежды">
+    <meta property="og:description" content="Чиним одежду быстрее, чем ты скажешь «Опа, порвалось!»">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+
+    <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Стили -->
+     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Schema.org разметка для поисковиков -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Ателье | Оренбург",
+        "description": "Пошив и ремонт одежды, реставрация подушек, замена молний",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ул. Братьев Башиловых, 9",
+            "addressLocality": "Оренбург",
+            "addressCountry": "RU"
+        },
+        "telephone": "8-922-621-45-35",
+        "openingHours": "Mo-Sa 11:00-17:00"
+    }
+    </script>
 </head>
 <body>
-    <div class="atmo">
-        <div class="atmo-noise"></div>
-        <div class="atmo-scan"></div>
-        <div class="atmo-vignette"></div>
-        <div class="radiation-wave w1"></div>
-        <div class="radiation-wave w2"></div>
-        <div class="radiation-wave w3"></div>
-    </div>
 
-    <div class="auth-buttons">
-        <button class="auth-btn-small" id="authBtn">🔑 Войти</button>
-    </div>
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo">Ателье<span class="logo__sep" aria-hidden="true">·</span>Оренбург</a>
 
-    <div class="bunker-online" id="bunker-online">
-        <span class="online-dot"></span>
-        <span>Сейчас в бункере: <b id="onlineCount">0</b> чел.</span>
-    </div>
+            <nav class="nav">
+                            <button class="nav__close" id="closeMenuBtn" aria-label="Закрыть меню">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+                <a href="#services" class="nav__link">Услуги</a>
+                <a href="#price" class="nav__link">Прайс</a>
+                <a href="reviews.html" class="nav__link">Отзывы</a>
+                <button class="nav__link nav__link--button" id="openFaqBtn" type="button">Вопросы</button>
+                <a href="#contacts" class="nav__link">Контакты</a>
+            </nav>
 
-    <div class="container">
-        <div class="topbar">
-            <span>ОБЪЕКТ «ЗАРЯ-7» · ГОРИЗОНТ −12 · ГЕРМЕТИЗАЦИЯ: <span class="ok">НОРМА</span></span>
-            <span>ФОН: 0.12 мкЗв/ч · СВЯЗЬ: <span class="warn">НЕТ</span> ☢</span>
+            <div class="header__right">
+                <a href="tel:8-922-621-45-35" class="header__phone" aria-label="Позвонить 8-922-621-45-35">
+                    <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span class="header__phone-text">8-922-621-45-35</span>
+                </a>
+
+                <button class="burger" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
+    </header>
 
-        <header class="main-header">
-            <div class="radiation-symbol">☢</div>
-            <h1>БУНКЕР - ТАЙНЫЕ МИССИИ</h1>
-            <div class="tape"></div>
-            <p class="subtitle">Выживание после конца света</p>
-        </header>
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <div class="container hero__inner">
+            <h1 class="hero__title">Чиним одежду быстрее,<br>чем ты скажешь «Опа, порвалось!»</h1>
+                        <!-- НОВОГОДНИЙ БАННЕР -->
+            <div class="holiday-banner">
+                <div class="holiday-banner__icon">
+                    <!-- Красивая SVG-ёлка -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L9 7h6L12 2z"/>
+                        <path d="M12 6l-4 6h8l-4-6z"/>
+                        <path d="M12 11l-5 7h10l-5-7z"/>
+                        <path d="M10 18v3h4v-3"/>
+                        <circle cx="12" cy="2" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                </div>
+                <div class="holiday-banner__text">
+                    <strong>Новогодние каникулы!</strong><br>
+                    С 30.12.2026 по 11.01.2027 (включительно) не работаем.<br>
+                    Приносим свои извинения. Если у вас срочный заказ — звоните, уточняйте.
+                </div>
+            </div>
+            <p class="hero__subtitle">Пошив, ремонт, реставрация. Фабрика идей в Оренбурге.</p>
+            <div class="hero__buttons">
+                <a href="#price" class="btn btn--primary">Смотреть прайс</a>
+                <a href="https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">Написать в MAX</a>
+            </div>
+            <p class="hero__hours">
+                Звоните ежедневно до 21:00.<br>
+                После 21:00 — напишите в MAX / ВК или оставьте заявку на будущий день, перезвоним <br class="br-desktop">
+                в течение дня или в удобное для вас время (с 11:00 до 21:00).
+            </p>
+            <div class="hero__hours-actions">
+                <a href="request.html" class="hero__request-btn">
+                    Оставить заявку на звонок
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
 
-        <main class="main-content">
-            <div class="panel-rivets">
-                <div class="online-divider">▮ ОНЛАЙН-КОМНАТА</div>
-                
-                <div class="game-actions" style="margin-bottom: 20px;">
-                    <button class="action-btn" id="createRoomBtn"> СОЗДАТЬ КОМНАТУ (ОНЛАЙН)</button>
-                    <button class="action-btn" id="joinRoomBtn">🔗 ВОЙТИ ПО КОДУ</button>
+    <!-- ===== ПОЛОСА ДОВЕРИЯ (TRUST BAR) ===== -->
+<section class="trust-bar" aria-label="Опыт работы ателье">
+    <div class="container trust-bar__inner">
+        <div class="trust-bar__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="24" r="20"/>
+    <path d="M14 32h20"/>
+    <path d="M30 32v-9"/>
+    <path d="M30 23c0-2-1-3-3-3h-6"/>
+    <path d="M21 20v5"/>
+    <path d="M21 25v3"/>
+    <circle cx="26" cy="17" r="2.2"/>
+</svg>
+        </div>
+        <div class="trust-bar__content">
+            <div class="trust-bar__title">Более 10 лет в данной сфере</div>
+            <div class="trust-bar__subtitle">Пошив и ремонт одежды в Оренбурге</div>
+        </div>
+    </div>
+</section>
+
+    <!-- УСЛУГИ -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Что мы делаем</h2>
+            <div class="services__grid">
+                <div class="service-card">
+                    <div class="service-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="6" width="18" height="12" rx="4"/>
+                            <path d="M6 9c1 1 1 5 0 6"/>
+                            <path d="M18 9c-1 1-1 5 0 6"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">Реставрация подушек</h3>
+                    <p class="service-card__text">Чистим только пуховые. Кварцевание, отбивка, добавление пуха.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 18V7"/>
+                            <path d="M22 18v-5a3 3 0 0 0-3-3H10v8"/>
+                            <path d="M2 16h20"/>
+                            <path d="M6 10v3"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">Пошив белья</h3>
+                    <p class="service-card__text">Простыни, пододеяльники, наволочки, комплекты на заказ.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 3l4 2 4-2 5 4-3 3v10H6V10L3 7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">Ремонт одежды</h3>
+                    <p class="service-card__text">Брюки, рубашки, пиджаки, пальто, платья, джинсы.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 3l4 2 4-2 5 4-3 3v11H6V10L3 7z"/>
+                            <path d="M12 5v15"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">Кожаные изделия</h3>
+                    <p class="service-card__text">Ремонт курток, юбок, брюк из кожи. Замена молний и подкладки.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h20"/>
+                            <path d="M6 3v18"/>
+                            <path d="M18 3v18"/>
+                            <path d="M10 3c0 6 4 6 4 18"/>
+                            <path d="M14 3c0 6-4 6-4 18"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">Шторы</h3>
+                    <p class="service-card__text">Укоротить, подшить, пришить ленту.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v14"/>
+                            <path d="M9 5h6"/>
+                            <path d="M9 8h6"/>
+                            <path d="M9 11h6"/>
+                            <path d="M9 14h6"/>
+                            <rect x="10" y="17" width="4" height="4" rx="1"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-card__title">Замена молний</h3>
+                    <p class="service-card__text">На куртках, брюках, джинсах, юбках. Подбор бегунков.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЧЕМУ МЫ -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="why-us__grid">
+                <div class="why-card">
+                    <div class="why-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="6" cy="6" r="3"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                            <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                            <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-card__title">Классика в основе</h3>
+                    <p class="why-card__text">Даже для самого фантастического образа мы используем проверенные методы кроя, качественные подкладочные ткани и профессиональную фурнитуру. Это гарантирует, что костюм будет сидеть безупречно и прослужит не один сезон.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21L20 4"/>
+                            <ellipse cx="17" cy="7" rx="1.5" ry="3" transform="rotate(45 17 7)"/>
+                            <path d="M6 18c2 0 3-1 3-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-card__title">Внимание к деталям</h3>
+                    <p class="why-card__text">Вышивка, аппликация, ручная работа, точная посадка по фигуре — то, что отличает наш пошив от тиражного костюма из магазина. Мы не торопимся — мы делаем качественно.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a8 8 0 0 1-8 8H4l3-3a8 8 0 1 1 14-5z"/>
+                            <circle cx="9" cy="12" r="0.6" fill="currentColor"/>
+                            <circle cx="12" cy="12" r="0.6" fill="currentColor"/>
+                            <circle cx="15" cy="12" r="0.6" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="why-card__title">Процесс — это сотворчество</h3>
+                    <p class="why-card__text">Мы не просто исполняем заказ. Мы советуем, помогаем выбрать ткань, продумываем конструкцию для удобства. Вы получаете именно то, что задумали — а часто даже лучше.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СВИТЕРА НА ЗАКАЗ -->
+<section class="sweaters">
+    <div class="container">
+        <div class="sweaters__card">
+
+            <!-- Левая колонка: галерея фото -->
+            <div class="sweaters__gallery">
+                <img src="assets/images/sweater-1.jpg" alt="Свитер крупной вязки с воротником-стойкой" loading="lazy" class="sweaters__photo">
+                <img src="assets/images/sweater-2.jpg" alt="Одинаковые свитера для взрослого и подростка" loading="lazy" class="sweaters__photo">
+            </div>
+
+            <!-- Правая колонка: текст и кнопка -->
+            <div class="sweaters__content">
+                <h2 class="sweaters__title">Свитера на заказ</h2>
+                <p class="sweaters__subtitle">В том числе легендарный свитер Бодрова из фильма «Брат» 🎬</p>
+
+                <ul class="sweaters__list">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Вяжем <strong>любой свитер</strong> — любого цвета, фасона и размера
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        <strong>Онлайн-пошив</strong> по вашим меркам — не обязательно приезжать
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        <strong>Отправка по России</strong> — получите готовый свитер почтой
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        Вяжем и <strong>многое другое</strong> — уточняйте у мастера
+                    </li>
+                </ul>
+
+                <!-- Кнопка с выпадающим меню -->
+                <div class="sweaters__btn-wrapper">
+                    <button class="sweaters__btn" id="sweatersOrderBtn" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Узнать подробнее и заказать
+                    </button>
+                    <div class="sweaters__menu" id="sweatersMenu">
+                        <a href="https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU" target="_blank" rel="noopener noreferrer" class="sweaters__menu-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            MAX
+                        </a>
+                        <a href="https://vk.ru/hsiye" target="_blank" rel="noopener noreferrer" class="sweaters__menu-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.616.42 1.084.328 1.084.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.246.999-1.33 1.398-2.142 1.273-2.49-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.146-.33-1.755 0-1.908.29-2.704-.564-2.91-.284-.068-.493-.113-1.22-.12-.933-.01-1.727.003-2.173.221-.297.146-.526.47-.387.488.172.023.561.105.768.386.266.362.257 1.178.257 1.178s.153 2.24-.357 2.516c-.35.19-.831-.198-1.86-1.982-.528-.917-.927-1.93-.927-1.93s-.077-.188-.214-.29c-.166-.123-.398-.162-.398-.162l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.873 6.382c1.886 1.962 4.028 1.834 4.028 1.834h.97z"/>
+                            </svg>
+                            ВКонтакте
+                        </a>
+                    </div>
                 </div>
 
-                <div class="game-setup">
-                    <div class="setup-title">️ НАСТРОЙКИ ИГРЫ</div>
-                    
-                    <div class="setting-card">
-                        <h3>👥 Количество игроков</h3>
-                        <input type="range" id="playerCount" min="2" max="15" value="6" style="width: 100%;">
-                        <div style="text-align: center; margin-top: 10px; color: var(--amber);">
-                            <span id="playerValue">6 игроков</span>
+                <p class="sweaters__note">Цена — договорная, зависит от сложности и пряжи</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- КАК ЗАКАЗАТЬ -->
+    <section class="how-to">
+        <div class="container">
+            <h2 class="section-title">Как заказать</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step__number">1</div>
+                    <h3 class="step__title">Напиши или позвони</h3>
+                    <p class="step__text">Опиши задачу: что нужно сделать, из какой ткани, в какие сроки. Если есть фото — пришли, так быстрее.</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">2</div>
+                    <h3 class="step__title">Привези вещь</h3>
+                    <p class="step__text">Приезжай по адресу: Братьев Башиловых, 9. Обсудим детали, снимем мерки, назовём точную цену и срок.</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">3</div>
+                    <h3 class="step__title">Забери готовое</h3>
+                    <p class="step__text">В оговорённый срок забирай вещь. Если что-то не так — поправим бесплатно.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- ПРАЙС -->
+    <section class="price" id="price">
+        <div class="container">
+            <h2 class="section-title">Прайс-лист</h2>
+            
+            <!-- Сюда скрипт будет автоматически вставлять аккордеоны из базы данных -->
+            <div id="dynamic-price-container">
+                <!-- Пока скрипт не загрузился, показываем заглушку -->
+                <p style="text-align:center; color: var(--text-muted); padding: 20px 0;">Загрузка прайса...</p>
+            </div>
+
+            <!-- Декоративный разделитель -->
+            <div class="section-divider" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3"/>
+                    <circle cx="6" cy="18" r="3"/>
+                    <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                    <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                    <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                </svg>
+            </div>
+
+            <!-- Призыв к действию после прайса (оставляем как было) -->
+            <div class="cta-after-price">
+                <h3 class="cta-after-price__title">Понравились цены? Напишите нам!</h3>
+                <p class="cta-after-price__text">Расскажем точнее по вашей задаче и назовём срок</p>
+                <div class="cta-after-price__buttons">
+                    <a href="tel:8-922-621-45-35" class="cta-btn cta-btn--phone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        Позвонить
+                    </a>
+                    <a href="https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--max">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        MAX
+                    </a>
+                    <a href="https://vk.ru/hsiye" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn--vk">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.616.42 1.084.328 1.084.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.246.999-1.33 1.398-2.142 1.273-2.49-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.146-.33-1.755 0-1.908.29-2.704-.564-2.91-.284-.068-.493-.113-1.22-.12-.933-.01-1.727.003-2.173.221-.297.146-.526.47-.387.488.172.023.561.105.768.386.266.362.257 1.178.257 1.178s.153 2.24-.357 2.516c-.35.19-.831-.198-1.86-1.982-.528-.917-.927-1.93-.927-1.93s-.077-.188-.214-.29c-.166-.123-.398-.162-.398-.162l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.873 6.382c1.886 1.962 4.028 1.834 4.028 1.834h.97z"/></svg>
+                        ВКонтакте
+                    </a>
+                </div>
+            </div>
+
+            <p class="price-disclaimer">Точная цена — после осмотра изделия. Зависит от ткани, кроя и сложности работы.</p>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+
+            <div class="contacts__layout">
+                <div class="contacts__map-block">
+                    <h3 class="contacts__subtitle">Как нас найти</h3>
+                    <p class="contacts__address">
+                        г. Оренбург,<br>
+                        ул. Братьев Башиловых, 9
+                    </p>
+                    <a class="contacts__map"
+   id="mapLink"
+   href="https://yandex.ru/maps/?ll=55.080543%2C51.807570&z=17&pt=55.080543,51.807570"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Открыть расположение ателье на карте">
+                        <iframe
+                            src="https://yandex.ru/map-widget/v1/?ll=55.080543%2C51.807570&z=17&pt=55.080543%2C51.807570%2Cpm2rdm"
+                            width="100%"
+                            height="300"
+                            frameborder="0"
+                            loading="lazy"
+                            tabindex="-1"
+                            title="Карта: расположение ателье на ул. Братьев Башиловых, 9">
+                        </iframe>
+                        <span class="contacts__map-hint">🔗 Открыть в Яндекс.Картах</span>
+                    </a>
+                    <p class="contacts__map-note">Вход с торца здания возле дороги</p>
+                </div>
+
+                <div class="contacts__info">
+                    <div class="contacts__block">
+                        <h3 class="contacts__subtitle">Телефоны</h3>
+                        <p class="contacts__phones">
+    <a href="tel:8-922-621-45-35" class="contacts__phone">8-922-621-45-35</a>
+    <span class="contacts__phone-note">— Елена (основной контакт - мастер)</span>
+</p>
+<p class="contacts__phones">
+    <a href="tel:8-967-775-34-73" class="contacts__phone">8-967-775-34-73</a>
+    <span class="contacts__phone-note">— Анна (помощник мастера)</span>
+</p>
+                        <p class="contacts__hint">Звоните на любой номер — ответим!</p>
+                    </div>
+
+                    <div class="contacts__block">
+                        <h3 class="contacts__subtitle">График работы</h3>
+                        <p class="contacts__schedule">
+                            ПН – СБ: 11:00 – 17:00<br>
+                            <span class="contacts__schedule-note">(до 19:00 по договорённости)</span><br>
+                            ВС — выходной
+                        </p>
+                    </div>
+
+                    <div class="contacts__block">
+                        <h3 class="contacts__subtitle">Написать нам</h3>
+                        <div class="contacts__messengers">
+                            <a href="https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--max">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                MAX
+                            </a>
+                            <a href="https://vk.ru/hsiye" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--vk">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.616.42 1.084.328 1.084.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.246.999-1.33 1.398-2.142 1.273-2.49-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.146-.33-1.755 0-1.908.29-2.704-.564-2.91-.284-.068-.493-.113-1.22-.12-.933-.01-1.727.003-2.173.221-.297.146-.526.47-.387.488.172.023.561.105.768.386.266.362.257 1.178.257 1.178s.153 2.24-.357 2.516c-.35.19-.831-.198-1.86-1.982-.528-.917-.927-1.93-.927-1.93s-.077-.188-.214-.29c-.166-.123-.398-.162-.398-.162l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.873 6.382c1.886 1.962 4.028 1.834 4.028 1.834h.97z"/></svg>
+                                ВКонтакте
+                            </a>
                         </div>
                     </div>
-
-                    <div class="setting-card">
-                        <h3>📖 Предыстория апокалипсиса</h3>
-                        <select id="backstorySelect">
-                            <option value="0">🎲 Случайная предыстория</option>
-                        </select>
-                    </div>
-
-                    <button class="rules-btn" id="startGame">▶ НАЧАТЬ ИГРУ</button>
-                    <button class="rules-btn" id="rulesBtn" style="margin-top: 10px; background: rgba(255, 182, 72, 0.08); border-color: var(--amber-deep); color: var(--amber);">📖 ПРАВИЛА ИГРЫ</button>
-                </div>
-
-                <div class="features">
-                    <div class="feature">
-                        <h4>🎲 Уникальные роли</h4>
-                        <p>30 профессий, 28 состояний здоровья, 29 предметов багажа — комбинации почти не повторяются.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>📖 16 предысторий</h4>
-                        <p>От ядерной зимы до Великого молчания — каждый раз новый конец света.</p>
-                    </div>
-                    <div class="feature">
-                        <h4>🎯 Секретные миссии</h4>
-                        <p>Личные цели всегда указывают на реальных игроков в комнате. В конце — автопроверка итогов.</p>
-                    </div>
-                </div>
-
-                <div class="support-section">
-                    <button class="support-btn" id="supportBtn">💝 ПОДДЕРЖАТЬ ПРОЕКТ</button>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <!-- Модальное окно правил -->
-    <div class="modal" id="rulesModal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>📖 ПРАВИЛА ИГРЫ "БУНКЕР"</h2>
-            
-            <div class="rules-section">
-                <h3> Цель игры</h3>
-                <p>Вы - выжившие после апокалипсиса в одном бункере. Ресурсов на всех не хватит. Ваша цель - убедить других, что именно ВЫ должны остаться в бункере!</p>
-            </div>
-
-            <div class="rules-section">
-                <h3>👥 Подготовка</h3>
-                <ul>
-                    <li>🌐 Создайте комнату и отправьте друзьям ссылку или код (2–15 игроков)</li>
-                    <li>📖 Хост выбирает предысторию апокалипсиса</li>
-                    <li>🎭 Каждый игрок получает случайную роль с уникальными характеристиками</li>
-                </ul>
-            </div>
-
-            <div class="rules-section">
-                <h3>🎭 Характеристики игроков</h3>
-                <ul>
-                    <li><strong>Профессия</strong> - чем вы полезны для выживания</li>
-                    <li><strong>Здоровье</strong> - ваше физическое состояние</li>
-                    <li><strong>Фобия</strong> - чего вы боитесь</li>
-                    <li><strong>Хобби</strong> - ваши дополнительные навыки</li>
-                    <li><strong>Качество</strong> - черты характера</li>
-                    <li><strong>Факт</strong> - уникальная информация о вас</li>
-                    <li><strong>Багаж</strong> - что взяли с собой в бункер</li>
-                </ul>
-            </div>
-
-            <div class="rules-section">
-                <h3>🔄 Ход игры</h3>
-                <ol>
-                    <li>📚 Прочитайте предысторию апокалипсиса</li>
-                    <li>👀 Свою карточку видите только вы. Остальные видят «???», пока вы не нажмёте «👁 открыть всем» по каждой характеристике отдельно</li>
-                    <li>💬 Начинается обсуждение - доказывайте свою ценность</li>
-                    <li>🤝 Объединяйтесь, торгуйтесь, шантажируйте других игроков</li>
-                    <li>🗳️ Каждый раунд хост голосованием изгоняет ОДНОГО игрока — отмечает кнопкой « Изгнан» на его карточке</li>
-                    <li>⏭️ Игра заканчивается, когда в бункере остаётся половина от начального числа (округлённая вверх, минимум 1): 2→1 · 4→2 · 6→3 · 10→5 · 15→8</li>
-                    <li>🏁 Затем хост жмёт «Итоги» — сайт раскроет миссии и автоматически проверит их выполнение</li>
-                </ol>
-            </div>
-
-            <div class="rules-section">
-                <h3>🎯 Секретные миссии</h3>
-                <p>Некоторые игроки получают секретные миссии. Миссия всегда указывает на характеристику, которая ЕСТЬ у одного из игроков в комнате. Кнопка «Моя миссия» открывается после подтверждения «я этот игрок» — чтобы никто не подсмотрел.</p>
-                <ul>
-                    <li><strong>СПАСАТЕЛЬ</strong> - помочь выжить конкретному игроку</li>
-                    <li><strong>ПРЕДАТЕЛЬ</strong> - добиться изгнания конкретного игрока</li>
-                    <li><strong>СПЕЦИАЛИСТ</strong> - сохранить игрока с нужной профессией</li>
-                    <li><strong>ХРАНИТЕЛЬ</strong> - защитить игрока с ценным багажом</li>
-                    <li><strong>ЦЕЛИТЕЛЬ</strong> - помочь выжить игроку с проблемным здоровьем</li>
-                </ul>
-                <p><strong>📊 Количество миссий:</strong> 2–3 игрока → 1 · 4–6 → 2 · 7–9 → 3 · 10–12 → 4 · 13–15 → 5</p>
-            </div>
-
-            <div class="rules-tip">
-                <p>⭐ Главное - не просто выжить, а убедить других в своей необходимости для будущего человечества!</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Модальное окно поддержки -->
-    <div class="modal support-modal" id="supportModal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>💝 Поддержать проект</h2>
-            <div class="support-content">
-                <p>Если вам нравится игра, вы можете поддержать её развитие!</p>
-                <div class="card-info">
-                    <p>📱 <strong>Номер карты:</strong></p>
-                    <div class="card-number">
-                        <span class="card-digits">2202 2081 5080 9037</span>
-                        <button class="copy-btn" onclick="copyCardNumber()">📋 Копировать</button>
-                    </div>
-                    <p class="bank-info">Сбербанк</p>
-                </div>
-                <div class="support-thanks">
-                    <p>💖 Спасибо за вашу поддержку! Каждый рубль помогает развивать проект.</p>
                 </div>
             </div>
         </div>
+    </section>
+
+        <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <!-- Левая часть: О нас -->
+                <div class="footer__col">
+                    <a href="index.html" class="footer__logo">Ателье<span class="logo__sep">·</span>Оренбург</a>
+                    <p class="footer__tagline">Пошив и ремонт одежды.<br>Фабрика идей в Оренбурге.</p>
+                </div>
+
+                <!-- Правая часть: Отдел контроля качества -->
+                <div class="footer__col footer__legal">
+                    <h4 class="footer__heading">Отдел контроля качества</h4>
+                    <p class="footer__legal-text">Если вы столкнулись с некачественной работой, недопониманием или хотите оставить официальную претензию - контакты для связи.</p>
+                    
+                    <div class="footer__legal-links">
+                        <!-- Кнопка MAX -->
+                        <a href="https://max.ru/u/f9LHodD0cOIgYuKBn6M3MqNOed8KTniRl2BHFCs_jvJ8WIpZv-1fsfNqnyE" target="_blank" rel="noopener noreferrer" class="footer__legal-btn" title="Написать в MAX">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            MAX
+                        </a>
+                        
+                        <!-- Кнопка Telegram -->
+                        <a href="https://t.me/skosyrev_eduard" target="_blank" rel="noopener noreferrer" class="footer__legal-btn" title="Написать в Telegram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                            Telegram
+                        </a>
+
+                        <!-- Кнопка ВКонтакте -->
+                        <a href="https://vk.ru/skosyrev.eduard" target="_blank" rel="noopener noreferrer" class="footer__legal-btn" title="Написать ВКонтакте">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.55c-.58 0-.76-.47-1.78-1.49-.91-.91-1.29-.98-1.54-.98-.3 0-.39.09-.39.54v1.36c0 .39-.12.62-1.15.62-1.69 0-3.57-1.03-4.89-2.94-1.98-2.77-2.51-4.85-2.51-5.27 0-.27.1-.52.53-.52h1.55c.4 0 .55.18.71.61.76 2.21 2.03 4.14 2.55 4.14.2 0 .29-.09.29-.6V9.6c-.06-1.05-.62-1.14-.62-1.52 0-.18.14-.36.38-.36h2.43c.33 0 .45.18.45.59v3.15c0 .35.15.47.25.47.2 0 .37-.12.73-.49 1.13-1.27 1.94-3.23 1.94-3.23.1-.22.29-.43.69-.43h1.55c.47 0 .57.24.47.59-.2.95-2.15 3.67-2.15 3.67-.17.27-.24.39 0 .7.17.23.74.73 1.12 1.17.7.8 1.22 1.47 1.36 1.94.14.47-.1.71-.59.71z"/></svg>
+                            ВКонтакте
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Нижняя служебная строка -->
+            <div class="footer__bottom">
+                <p class="footer__copyright">© <span id="current-year">2026</span> Ателье | Оренбург. Все права защищены.</p>
+                
+                <div class="footer__bottom-links">
+                    <a href="privacy.html" class="footer__bottom-link">Политика конфиденциальности</a>
+                    <span class="footer__divider">|</span>
+                    <button id="openAdminLoginBtn" class="footer__admin-link" style="margin: 0; text-decoration: none;">Вход для персонала</button>
+                    <span class="footer__divider">|</span>
+                    <a href="#" class="footer__bottom-link">Наверх ↑</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ПЛАВАЮЩАЯ КНОПКА С МЕНЮ -->
+    <div class="floating-container">
+        <div class="floating-menu" id="floatingMenu">
+            <a href="tel:8-922-621-45-35" class="floating-menu__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Позвонить
+            </a>
+            <a href="https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU" target="_blank" rel="noopener noreferrer" class="floating-menu__link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                MAX
+            </a>
+            <a href="https://vk.ru/hsiye" target="_blank" rel="noopener noreferrer" class="floating-menu__link">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.616.42 1.084.328 1.084.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.246.999-1.33 1.398-2.142 1.273-2.49-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.146-.33-1.755 0-1.908.29-2.704-.564-2.91-.284-.068-.493-.113-1.22-.12-.933-.01-1.727.003-2.173.221-.297.146-.526.47-.387.488.172.023.561.105.768.386.266.362.257 1.178.257 1.178s.153 2.24-.357 2.516c-.35.19-.831-.198-1.86-1.982-.528-.917-.927-1.93-.927-1.93s-.077-.188-.214-.29c-.166-.123-.398-.162-.398-.162l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.873 6.382c1.886 1.962 4.028 1.834 4.028 1.834h.97z"/></svg>
+                ВКонтакте
+            </a>
+        </div>
+
+        <button class="floating-btn" id="floatingBtn" aria-label="Выбрать способ связи" aria-expanded="false">
+            <svg class="floating-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+        </button>
     </div>
 
-    <!-- Модальное окно авторизации -->
-    <div class="modal auth-modal" id="authModal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>🔐 ВХОД В БУНКЕР</h2>
-            <div class="auth-tabs">
-                <button class="auth-tab active" data-tab="login">Вход</button>
-                <button class="auth-tab" data-tab="register">Регистрация</button>
-                <button class="auth-tab" data-tab="forgot">Забыли пароль?</button>
-            </div>
-            
-            <div class="auth-form" id="loginForm">
-                <div class="form-group">
-                    <label>📧 Email</label>
-                    <div class="password-input-wrapper">
-                        <input type="email" id="loginEmail" placeholder="your@email.com">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>🔑 Пароль</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="loginPassword" placeholder="••••••••">
-                        <button class="password-toggle" onclick="togglePassword('loginPassword', this)">👁</button>
-                    </div>
-                </div>
-                <button class="action-btn auth-btn" onclick="login()">🔑 Войти</button>
-                <div class="auth-error" id="loginError"></div>
-                <div class="auth-success" id="loginSuccess"></div>
-            </div>
+    <!-- МОДАЛЬНОЕ ОКНО FAQ -->
+<div class="modal" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+    <div class="modal__overlay" id="faqModalOverlay"></div>
+    <div class="modal__content">
+        <button class="modal__close" id="closeFaqBtn" aria-label="Закрыть окно">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <h2 class="modal__title" id="faqModalTitle">Частые вопросы</h2>
 
-            <div class="auth-form" id="registerForm" style="display: none;">
-                <div class="form-group">
-                    <label>📧 Email</label>
-                    <input type="email" id="registerEmail" placeholder="your@email.com">
-                </div>
-                <div class="form-group">
-                    <label> Пароль</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="registerPassword" placeholder="••••••••">
-                        <button class="password-toggle" onclick="togglePassword('registerPassword', this)">👁</button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label> Повторите пароль</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="registerPasswordConfirm" placeholder="••••••••">
-                        <button class="password-toggle" onclick="togglePassword('registerPasswordConfirm', this)">👁</button>
-                    </div>
-                </div>
-                <button class="action-btn auth-btn" onclick="register()">Зарегистрироваться</button>
-                <div class="auth-error" id="registerError"></div>
-                <div class="auth-success" id="registerSuccess"></div>
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Сколько времени занимает ремонт или пошив?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Простой ремонт (подшить брюки, заменить молнию) — <strong>1–3 дня</strong>. Сложный пошив на заказ — <strong>от 5 до 14 дней</strong>, в зависимости от ткани и сложности. Точный срок называем после осмотра вещи.</p>
             </div>
+        </div>
 
-            <div class="auth-form" id="forgotForm" style="display: none;">
-                <p class="forgot-info">Введите email, указанный при регистрации. Мы отправим ссылку для восстановления пароля.</p>
-                <div class="form-group">
-                    <label>📧 Email</label>
-                    <input type="email" id="forgotEmail" placeholder="your@email.com">
-                </div>
-                <button class="action-btn auth-btn" onclick="forgotPassword()">📨 Отправить ссылку</button>
-                <button class="auth-btn-back" onclick="switchAuthTab('login')">← Вернуться ко входу</button>
-                <div class="auth-error" id="forgotError"></div>
-                <div class="auth-success" id="forgotSuccess"></div>
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Можно ли принести свою ткань?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Да, конечно! Работаем как с вашей тканью, так и с нашей. Если ткани не хватит — подскажем, где докупить, и поможем подобрать по цвету и фактуре.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Нужно ли записываться заранее?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Запись не обязательна — можно прийти в рабочее время без звонка. Но если у вас сложный заказ или вы хотите обсудить пошив заранее — лучше позвонить или написать, чтобы мастер был свободен.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Чистите ли вы синтетические подушки?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Нет, мы работаем <strong>только с пуховыми и перьевыми подушками</strong>. Синтетические наполнители не поддаются нашей технологии реставрации — приносим извинения.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Даёте ли гарантию на работу?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Да. Если в течение <strong>14 дней</strong> после получения вещи вы обнаружите дефект по нашей вине (распустился шов, отошла подкладка) — исправим бесплатно.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Можно ли заказать пошив по фото из интернета?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Да, присылайте фото — мы оценим сложность, подберём ткань и назовём цену. Чем больше деталей на фото, тем точнее будет результат.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Что делать, если после пошива вещь не подошла?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Приходите — примерка и корректировка <strong>входят в стоимость</strong>. Мы не успокоимся, пока вещь не сядет идеально.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Работаете ли вы в выходные?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer"><strong>Воскресенье — выходной.</strong> В субботу работаем с 11:00 до 17:00 как и в буднии дни. Если вам удобно только в воскресенье — напишите, иногда можем договориться об индивидуальном времени.</p>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-    
-    <!-- Конфигурация Firebase (ЗАМЕНИТЕ НА СВОИ ДАННЫЕ!) -->
-    <script>
-        // ВАЖНО: Замените на вашу конфигурацию Firebase!
-        const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT.firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-            projectId: "YOUR_PROJECT",
-            storageBucket: "YOUR_PROJECT.appspot.com",
-            messagingSenderId: "YOUR_SENDER_ID",
-            appId: "YOUR_APP_ID"
-        };
-        
-        // Инициализация Firebase
-        firebase.initializeApp(firebaseConfig);
-        window.FB_OK = true;
-    </script>
-    
-    <!-- Основные скрипты -->
-    <script src="script.js"></script>
-    <script src="online.js"></script>
+    <!-- МОДАЛЬНОЕ ОКНО ВХОДА В АДМИНКУ -->
+    <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+        <div class="modal__overlay" id="adminModalOverlay"></div>
+        <div class="modal__content modal__content--small">
+            <button class="modal__close" id="closeAdminBtn" aria-label="Закрыть окно">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+
+            <h2 class="modal__title" id="adminModalTitle">Вход в панель</h2>
+            <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 15px;">Введите пароль администратора</p>
+
+            <form id="adminLoginForm">
+                <div class="admin-form-group">
+                    <div class="password-wrapper">
+                        <input type="password" id="adminPassword" placeholder="Пароль" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" id="toggleAdminPassword" aria-label="Показать пароль">
+                            <!-- Глазик открыт -->
+                            <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <!-- Глазик перечёркнут -->
+                            <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <p class="admin-error" id="adminError">Неверный пароль. Попробуйте еще раз.</p>
+                <button type="submit" class="btn btn--primary" style="width: 100%;">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== ЛАЙТБОКС: ПОЛНОЭКРАННОЕ ФОТО ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+    <!-- Затемнённый фон. Клик по нему закрывает окно -->
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+
+    <!-- Кнопка закрытия (крестик) -->
+    <button class="lightbox__close" id="lightboxCloseBtn" type="button" aria-label="Закрыть просмотр">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+    </button>
+
+    <!-- Подпись под фото (берём из alt) -->
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+
+    <!-- Само фото. Клик по нему НЕ закрывает -->
+    <img src="" alt="" class="lightbox__img" id="lightboxImg">
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>

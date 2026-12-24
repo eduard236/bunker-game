@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оставить заявку | Ателье Оренбург</title>
+    <meta name="description" content="Оставьте заявку на обратный звонок в ателье Оренбурга. Перезвоним в удобное для вас время.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">Ателье<span class="logo__sep" aria-hidden="true">·</span>Оренбург</a>
+
+            <nav class="nav">
+                <button class="nav__close" id="closeMenuBtn" aria-label="Закрыть меню">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <a href="index.html#services" class="nav__link">Услуги</a>
+                <a href="index.html#price" class="nav__link">Прайс</a>
+                <a href="reviews.html" class="nav__link">Отзывы</a>
+                <button class="nav__link nav__link--button" id="openFaqBtn" type="button">Вопросы</button>
+                <a href="index.html#contacts" class="nav__link">Контакты</a>
+            </nav>
+
+            <div class="header__right">
+                <a href="tel:8-922-621-45-35" class="header__phone" aria-label="Позвонить 8-922-621-45-35">
+                    <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span class="header__phone-text">8-922-621-45-35</span>
+                </a>
+
+                <button class="burger" aria-label="Открыть меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="request-page">
+        <div class="container">
+            <h1 class="section-title request-page__title">Оставить заявку на звонок</h1>
+                        <p class="request-page__lead" id="requestLead">
+                Заявка на обратный звонок — начиная с завтрашнего дня.<br>
+                Мастерская: ПН–СБ с 11:00 до 17:00 (ВС — выходной). Телефонные звонки: ежедневно с 11:00 до 21:00.
+            </p>
+
+            <div class="request-layout">
+                <!-- Форма -->
+                <div class="request-card">
+                    <form id="requestForm" novalidate>
+                        <div class="request-field">
+                            <label class="request-label" for="requestName">Имя *</label>
+                            <input type="text" id="requestName" name="name" class="request-input" placeholder="Например, Александра" required maxlength="60" autocomplete="name">
+                        </div>
+
+                        <div class="request-field">
+                            <label class="request-label" for="requestPhone">Телефон *</label>
+                            <input type="tel" id="requestPhone" name="phone" class="request-input" placeholder="+7 (999) 123-45-67" required maxlength="20" autocomplete="tel">
+                        </div>
+
+                        <div class="request-field">
+                            <label class="request-label" for="requestDate">Дата звонка *</label>
+                            <input type="date" id="requestDate" name="date" class="request-input" required>
+                            <div class="request-hint">Выберите удобный день — заявка оформляется начиная с завтрашнего дня. Если нужно связаться сегодня — позвоните до 21:00.</div>
+                        </div>
+
+                        <div class="request-field">
+                            <span class="request-label">Время звонка *</span>
+                            <div class="time-mode-group">
+                                <label class="time-mode-option">
+                                    <input type="radio" name="time_mode" value="any" checked>
+                                    <span>В течение дня (11:00–21:00)</span>
+                                </label>
+                                <label class="time-mode-option">
+                                    <input type="radio" name="time_mode" value="custom">
+                                    <span>Указать своё время</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="request-field" id="requestCustomTimeField" hidden>
+                            <label class="request-label" for="requestCustomTime">Желаемое время звонка (с 11:00 до 21:00) *</label>
+                            <input type="time" id="requestCustomTime" class="request-input" min="11:00" max="21:00" step="300">
+                        </div>
+
+                        <div class="request-field">
+                            <label class="request-label" for="requestMessage">Комментарий (необязательно)</label>
+                            <textarea id="requestMessage" name="message" class="request-input request-textarea" rows="4" maxlength="1000" placeholder="Например: укоротить брюки, заменить молнию на куртке..."></textarea>
+                        </div>
+
+                        <!-- Honeypot -->
+                        <div class="review-honeypot" aria-hidden="true">
+                            <label>Не заполняйте это поле
+                                <input type="text" id="requestWebsite" tabindex="-1" autocomplete="off">
+                            </label>
+                        </div>
+
+                        <div class="request-agree">
+                            <label class="request-checkbox-label">
+                                <input type="checkbox" id="requestAgree" required>
+                                <span>Согласен(на) на обработку персональных данных. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></span>
+                            </label>
+                        </div>
+
+                        <p class="admin-error" id="requestError"></p>
+
+                        <button type="submit" class="btn btn--primary request-submit" id="requestSubmitBtn">
+                            Отправить заявку
+                        </button>
+                    </form>
+
+                    <!-- Success-блок -->
+                    <div class="request-success" id="requestSuccess" hidden>
+                        <div class="request-success__icon" aria-hidden="true">✓</div>
+                        <h2 class="request-success__title">Спасибо! Заявка принята</h2>
+                        <p class="request-success__text" id="requestSuccessText">
+                            Перезвоним на указанный номер в выбранный день (в пределах 11:00–21:00).
+                        </p>
+                        <button type="button" class="btn btn--secondary" id="requestAgainBtn">Оставить ещё одну заявку</button>
+                    </div>
+                </div>
+
+                <!-- Контакты рядом -->
+                <aside class="request-side">
+                    <h2 class="contacts__subtitle">Или свяжитесь напрямую</h2>
+                    <p class="contacts__phones">
+                        <a href="tel:8-922-621-45-35" class="contacts__phone">8-922-621-45-35</a>
+                        <span class="contacts__phone-note">— Елена (мастер)</span>
+                    </p>
+                    <p class="contacts__phones">
+                        <a href="tel:8-967-775-34-73" class="contacts__phone">8-967-775-34-73</a>
+                        <span class="contacts__phone-note">— Анна (помощник мастера)</span>
+                    </p>
+                    <div class="contacts__messengers" style="margin-top: 16px;">
+                        <a href="https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--max">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            MAX
+                        </a>
+                        <a href="https://vk.ru/hsiye" target="_blank" rel="noopener noreferrer" class="messenger-btn messenger-btn--vk">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.189 1.367 1.259 2.182 1.815.616.42 1.084.328 1.084.328l2.177-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.246.999-1.33 1.398-2.142 1.273-2.49-.12-.331-.856-.244-.856-.244l-2.45.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.39 1.037-.91 1.92c-1.096 1.86-1.534 1.96-1.713 1.842-.44-.286-.33-1.146-.33-1.755 0-1.908.29-2.704-.564-2.91-.284-.068-.493-.113-1.22-.12-.933-.01-1.727.003-2.173.221-.297.146-.526.47-.387.488.172.023.561.105.768.386.266.362.257 1.178.257 1.178s.153 2.24-.357 2.516c-.35.19-.831-.198-1.86-1.982-.528-.917-.927-1.93-.927-1.93s-.077-.188-.214-.29c-.166-.123-.398-.162-.398-.162l-2.327.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.817 4.244 3.873 6.382c1.886 1.962 4.028 1.834 4.028 1.834h.97z"/></svg>
+                            ВКонтакте
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- МОДАЛКА FAQ (как на privacy.html) -->
+    <div class="modal" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+        <div class="modal__overlay" id="faqModalOverlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="closeFaqBtn" aria-label="Закрыть окно">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <h2 class="modal__title" id="faqModalTitle">Частые вопросы</h2>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Сколько времени занимает ремонт или пошив?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Простой ремонт (подшить брюки, заменить молнию) — <strong>1–3 дня</strong>. Сложный пошив на заказ — <strong>от 5 до 14 дней</strong>, в зависимости от ткани и сложности. Точный срок называем после осмотра вещи.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Можно ли принести свою ткань?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Да, конечно! Работаем как с вашей тканью, так и с нашей. Если ткани не хватит — подскажем, где докупить, и поможем подобрать по цвету и фактуре.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Нужно ли записываться заранее?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Запись не обязательна — можно прийти в рабочее время без звонка. Но если у вас сложный заказ или вы хотите обсудить пошив заранее — лучше позвонить или написать, чтобы мастер был свободен.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Чистите ли вы синтетические подушки?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Нет, мы работаем <strong>только с пуховыми и перьевыми подушками</strong>. Синтетические наполнители не поддаются нашей технологии реставрации — приносим извинения.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Даёте ли гарантию на работу?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Да. Если в течение <strong>14 дней</strong> после получения вещи вы обнаружите дефект по нашей вине (распустился шов, отошла подкладка) — исправим бесплатно.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Можно ли заказать пошив по фото из интернета?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Да, присылайте фото — мы оценим сложность, подберём ткань и назовём цену. Чем больше деталей на фото, тем точнее будет результат.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Что делать, если после пошива вещь не подошла?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer">Приходите — примерка и корректировка <strong>входят в стоимость</strong>. Мы не успокоимся, пока вещь не сядет идеально.</p>
+                </div>
+            </div>
+            <div class="accordion">
+                <button class="accordion__header" aria-expanded="false">
+                    <span>Работаете ли вы в выходные?</span>
+                    <span class="accordion__icon">+</span>
+                </button>
+                <div class="accordion__content">
+                    <p class="faq__answer"><strong>Воскресенье — выходной.</strong> В субботу работаем с 11:00 до 17:00 как и в будние дни. Если вам удобно только в воскресенье — напишите, иногда можем договориться об индивидуальном времени.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid" style="grid-template-columns: 1fr;">
+                <div class="footer__col">
+                    <a href="index.html" class="footer__logo">Ателье<span class="logo__sep">·</span>Оренбург</a>
+                    <p class="footer__tagline">Пошив и ремонт одежды.<br>Фабрика идей в Оренбурге.</p>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© <span id="current-year">2026</span> Ателье | Оренбург. Все права защищены.</p>
+                <div class="footer__bottom-links">
+                    <a href="privacy.html" class="footer__bottom-link">Политика конфиденциальности</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Мини-скрипты страницы (меню, FAQ) -->
+    <script>
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        if (burger && nav) {
+            const closeMenu = () => {
+                burger.classList.remove('active');
+                nav.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+            burger.addEventListener('click', () => {
+                burger.classList.toggle('active');
+                nav.classList.toggle('active');
+                document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+            });
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+            nav.querySelectorAll('.nav__link').forEach(link => link.addEventListener('click', closeMenu));
+        }
+
+        const faqModal = document.getElementById('faqModal');
+        const openFaqBtn = document.getElementById('openFaqBtn');
+        const closeFaqBtn = document.getElementById('closeFaqBtn');
+        const faqModalOverlay = document.getElementById('faqModalOverlay');
+
+        function openFaqModal() {
+            if (faqModal) {
+                faqModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeFaqModal() {
+            if (faqModal) {
+                faqModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        if (openFaqBtn) openFaqBtn.addEventListener('click', openFaqModal);
+        if (closeFaqBtn) closeFaqBtn.addEventListener('click', closeFaqModal);
+        if (faqModalOverlay) faqModalOverlay.addEventListener('click', closeFaqModal);
+
+        document.querySelectorAll('.accordion__header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                if (!content) return;
+                const isActive = content.classList.toggle('active');
+                header.setAttribute('aria-expanded', isActive);
+                const icon = header.querySelector('.accordion__icon');
+                if (icon) icon.textContent = isActive ? '−' : '+';
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (nav && nav.classList.contains('active')) {
+                    burger.classList.remove('active');
+                    nav.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+                if (faqModal && faqModal.classList.contains('active')) closeFaqModal();
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/request.js"></script>
+</body>
+</html>

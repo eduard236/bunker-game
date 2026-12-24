@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Ателье Оренбург</title>
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Стили -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div class="admin-layout">
+        <!-- БОКОВОЕ МЕНЮ -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar__logo">
+                <a href="index.html">Ателье<span class="logo__sep">·</span>Оренбург</a>
+                <span class="admin-badge">Admin</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="#" class="admin-nav__link active" data-tab="price">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    Прайс-лист
+                </a>
+                <a href="#" class="admin-nav__link" data-tab="reviews">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Отзывы
+                </a>
+                <a href="#" class="admin-nav__link" data-tab="stats">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    Статистика
+                </a>
+                <a href="#" class="admin-nav__link" data-tab="requests">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                    Заявки
+                    <span class="admin-nav__badge" id="requestsBadge" style="display:none;">0</span>
+                </a>
+                <a href="#" class="admin-nav__link" data-tab="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Настройки
+                </a>
+            </nav>
+
+            <!-- КНОПКИ ДЛЯ ПК -->
+            <div class="admin-sidebar__bottom">
+                <a href="index.html" class="admin-btn admin-btn--outline" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    На сайт
+                </a>
+                <a href="index.html" class="admin-btn admin-btn--text">Выйти</a>
+            </div>
+        </aside>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 class="admin-title" id="pageTitle">Прайс-лист</h1>
+                <button class="admin-btn admin-btn--primary" id="addCategoryBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Добавить категорию
+                </button>
+            </header>
+
+            <div class="admin-content">
+                
+                                <!-- ВКЛАДКА 1: ПРАЙС-ЛИСТ -->
+                <div class="admin-tab active" id="tab-price">
+                    <p class="admin-hint">Здесь вы можете редактировать цены и названия услуг.</p>
+                    <div id="categoriesList"></div>
+                    <div class="admin-save-bar" id="saveBarPrice">
+                        <button class="admin-btn admin-btn--primary" style="min-width: 200px;" id="saveAllBtn">Сохранить прайс</button>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА 2: НАСТРОЙКИ -->
+                <div class="admin-tab" id="tab-settings" style="display: none;">
+                    
+                    <!-- Блок 1: Смена пароля -->
+                    <div class="admin-card" style="margin-bottom: 24px;">
+                        <div class="admin-card__header">
+                            <h2>Смена пароля</h2>
+                        </div>
+                        <div class="admin-card__body">
+                            <div style="display: flex; flex-direction: column; gap: 16px; max-width: 400px;">
+                                <div>
+                                    <label style="font-weight: 600; margin-bottom: 8px; display: block; font-size: 14px;">Новый пароль</label>
+                                    <input type="password" class="admin-input" id="newPasswordInput" placeholder="Введите новый пароль" style="background: var(--bg-soft); border: 1px solid var(--border);">
+                                </div>
+                                <button class="admin-btn admin-btn--primary" id="savePasswordBtn" style="align-self: flex-start;">Обновить пароль</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Блок 3: Контакты -->
+                    <div class="admin-card" style="margin-bottom: 24px;">
+                        <div class="admin-card__header">
+                            <h2>Контактная информация</h2>
+                        </div>
+                        <div class="admin-card__body">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <label style="font-weight: 600; margin-bottom: 8px; display: block; font-size: 14px;">Основной телефон (Мастер)</label>
+                                    <input type="text" class="admin-input" id="settingPhoneMain" style="background: var(--bg-soft); border: 1px solid var(--border);">
+                                </div>
+                                <div>
+                                    <label style="font-weight: 600; margin-bottom: 8px; display: block; font-size: 14px;">Дополнительный телефон (Помощник)</label>
+                                    <input type="text" class="admin-input" id="settingPhoneAdd" style="background: var(--bg-soft); border: 1px solid var(--border);">
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <label style="font-weight: 600; margin-bottom: 8px; display: block; font-size: 14px;">Адрес</label>
+                                    <input type="text" class="admin-input" id="settingAddress" style="background: var(--bg-soft); border: 1px solid var(--border);">
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <label style="font-weight: 600; margin-bottom: 8px; display: block; font-size: 14px;">Ссылка на MAX</label>
+                                    <input type="text" class="admin-input" id="settingMaxLink" style="background: var(--bg-soft); border: 1px solid var(--border);">
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <label style="font-weight: 600; margin-bottom: 8px; display: block; font-size: 14px;">Ссылка на ВКонтакте</label>
+                                    <input type="text" class="admin-input" id="settingVkLink" style="background: var(--bg-soft); border: 1px solid var(--border);">
+                                </div>
+                            </div>
+                            <button class="admin-btn admin-btn--primary" id="saveContactsBtn" style="margin-top: 16px;">Сохранить контакты</button>
+                        </div>
+                    </div>
+
+                                        <!-- Блок: Выход из админки -->
+                    <div class="admin-card" style="margin-bottom: 24px;">
+                        <div class="admin-card__header">
+                            <h2>Выход</h2>
+                        </div>
+                        <div class="admin-card__body">
+                            <p style="margin-bottom: 16px; color: var(--text-muted);">Завершить сеанс работы в админ-панели.</p>
+                            <button class="admin-btn admin-btn--outline" id="settingsLogoutBtn" type="button" style="color: var(--text); border-color: var(--border);">
+                                Выйти из панели
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Блок 4: Опасная зона (Сброс) -->
+                    <div class="admin-card" style="border-color: #fee2e2;">
+                        <div class="admin-card__header" style="background-color: #fdf2f2;">
+                            <h2 style="color: #d9534f;">Опасная зона</h2>
+                        </div>
+                        <div class="admin-card__body">
+                            <p style="margin-bottom: 16px; color: var(--text-muted);">Сбросить все изменения (прайс, контакты, пароль) до заводских настроек?</p>
+                            <button class="admin-btn" id="resetAllBtn" style="background-color: #d9534f; color: white;">Сбросить всё до заводских настроек</button>
+                        </div>
+                    </div>
+
+                </div> <!-- КОНЕЦ ВКЛАДКИ НАСТРОЕК -->
+
+                <!-- ВКЛАДКА 3: ОТЗЫВЫ -->
+                <div class="admin-tab" id="tab-reviews" style="display: none;">
+                    <p class="admin-hint">Здесь вы можете просматривать отзывы клиентов и удалять нежелательные.</p>
+                    <div id="reviewsAdminList">
+                        <p style="padding: 20px; color: #666;">Загрузка отзывов...</p>
+                    </div>
+                </div>
+
+                <div class="admin-tab" id="tab-stats" style="display:none;">
+    
+    <!-- Карточки со статистикой (4 вместо 6) -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-card__label">Сегодня</div>
+            <div class="stat-card__value" id="statToday">—</div>
+            <div class="stat-card__trend" id="trendToday"></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card__label">За 7 дней</div>
+            <div class="stat-card__value" id="statWeek">—</div>
+            <div class="stat-card__trend" id="trendWeek"></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card__label">За 30 дней</div>
+            <div class="stat-card__value" id="statMonth">—</div>
+            <div class="stat-card__trend" id="trendMonth"></div>
+        </div>
+        <div class="stat-card stat-card--accent">
+            <div class="stat-card__label">Среднее в день</div>
+            <div class="stat-card__value" id="statAvgDay">—</div>
+            <div class="stat-card__hint">за последние 30 дней</div>
+        </div>
+        <div class="stat-card stat-card--new">
+    <div class="stat-card__label">Новые посетители</div>
+    <div class="stat-card__value" id="statNew">—</div>
+    <div class="stat-card__hint">за последние 30 дней</div>
+</div>
+<div class="stat-card stat-card--returning">
+    <div class="stat-card__label">Вернувшиеся</div>
+    <div class="stat-card__value" id="statReturning">—</div>
+    <div class="stat-card__hint">за последние 30 дней</div>
+</div>
+    </div>
+    
+    <!-- График с переключателем периодов -->
+    <div class="admin-card">
+        <div class="admin-card__header">
+            <h2>Посещения</h2>
+            <div class="period-switcher">
+                <button class="period-btn active" data-period="7">7 дней</button>
+                <button class="period-btn" data-period="30">30 дней</button>
+                <button class="period-btn" data-period="90">3 месяца</button>
+            </div>
+        </div>
+        <div class="admin-card__body">
+            <canvas id="visitsChart" height="100"></canvas>
+        </div>
+    </div>
+    
+    <!-- Аналитика: 3 блока в ряд -->
+    <div class="stats-analytics-grid">
+        
+        <!-- Топ страниц -->
+        <div class="admin-card">
+            <div class="admin-card__header">
+                <h2>📄 Топ страниц</h2>
+            </div>
+            <div class="admin-card__body">
+                <div id="topPagesList">
+                    <p style="color: var(--text-soft); text-align: center;">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Источники трафика -->
+        <div class="admin-card">
+            <div class="admin-card__header">
+                <h2>🌐 Источники</h2>
+            </div>
+            <div class="admin-card__body">
+                <div id="trafficSourcesList">
+                    <p style="color: var(--text-soft); text-align: center;">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Пиковые дни недели -->
+        <div class="admin-card">
+            <div class="admin-card__header">
+                <h2>📅 Дни недели</h2>
+            </div>
+            <div class="admin-card__body">
+                <div id="weekdaysChart">
+                    <p style="color: var(--text-soft); text-align: center;">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</div>
+
+                <!-- ВКЛАДКА 5: ЗАЯВКИ -->
+                <div class="admin-tab" id="tab-requests" style="display: none;">
+                    <p class="admin-hint">Заявки на обратный звонок. Новые заявки выделены цветом и считаются в бейдже.</p>
+                    <div style="margin-bottom: 16px;">
+                        <select id="requestsFilter" class="admin-input" style="max-width: 240px; background: var(--bg-soft); border: 1px solid var(--border);">
+                            <option value="all">Все заявки</option>
+                            <option value="new">Только новые</option>
+                            <option value="read">Прочитанные</option>
+                            <option value="done">Обработанные</option>
+                        </select>
+                    </div>
+                    <div id="requestsAdminList">
+                        <p style="padding: 20px; color: #666;">Загрузка заявок...</p>
+                    </div>
+                </div>
+
+            </div> <!-- КОНЕЦ ADMIN-CONTENT -->
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</body>
+</html>

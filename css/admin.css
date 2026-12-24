@@ -1,0 +1,992 @@
+/* ===== СТИЛИ ДЛЯ АДМИН-ПАНЕЛИ ===== */
+.admin-body {
+    background-color: var(--bg);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden; /* Чтобы скроллилась только рабочая область */
+}
+
+.admin-layout {
+    display: flex;
+    height: 100vh;
+}
+
+/* Боковое меню */
+.admin-sidebar {
+    width: 280px;
+    background-color: var(--text); /* Темный фон как у подвала */
+    color: var(--text-ivory);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 24px 0;
+}
+
+.admin-sidebar__logo {
+    padding: 0 24px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-sidebar__logo a {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    color: var(--text-ivory);
+    text-decoration: none;
+}
+
+.admin-badge {
+    background-color: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+    flex-grow: 1;
+}
+
+.admin-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--text-ivory-dim);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.admin-nav__link svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+}
+
+.admin-nav__link:hover {
+    background-color: rgba(255,255,255,0.05);
+    color: var(--text-ivory);
+}
+
+.admin-nav__link.active {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.admin-nav__link.active svg {
+    opacity: 1;
+}
+
+.admin-sidebar__bottom {
+    padding: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Основная рабочая зона */
+.admin-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.admin-header {
+    background-color: var(--surface);
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.admin-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--text);
+    margin: 0;
+}
+
+.admin-content {
+    padding: 40px;
+    max-width: 1000px;
+}
+
+.admin-hint {
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+/* Карточки */
+.admin-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.admin-card__header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-divider);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-soft);
+}
+
+.admin-card__header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text);
+}
+
+.admin-card__body {
+    padding: 24px;
+}
+
+/* Таблица */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    text-align: left;
+    padding-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.admin-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Инпуты */
+.admin-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+.admin-input:hover {
+    background-color: var(--bg-soft);
+}
+
+.admin-input:focus {
+    outline: none;
+    background-color: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(107, 47, 60, 0.1);
+}
+
+.admin-input--price {
+    font-weight: 600;
+    width: 100px;
+}
+
+/* Кнопки */
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.admin-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.admin-btn--primary {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.admin-btn--primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.admin-btn--outline {
+    background-color: transparent;
+    color: var(--text-ivory);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.admin-btn--outline:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.admin-btn--text {
+    background: none;
+    border: none;
+    color: var(--text-ivory-dim);
+    padding: 0;
+    justify-content: flex-start;
+}
+
+.admin-btn--text:hover {
+    color: var(--accent);
+}
+
+.admin-icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.admin-icon-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.admin-icon-btn:hover {
+    background-color: var(--bg-soft);
+    color: var(--text);
+}
+
+.admin-icon-btn--delete:hover {
+    background-color: #fee2e2;
+    color: #d9534f;
+}
+
+/* Нижняя панель сохранения */
+.admin-save-bar {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Адаптив для планшетов */
+@media (max-width: 900px) {
+    .admin-sidebar {
+        width: 80px;
+    }
+    .admin-sidebar__logo a, .admin-sidebar__logo .admin-badge, .admin-nav__link span:not(.admin-nav__badge), .admin-sidebar__bottom .admin-btn--text {
+        display: none;
+    }
+    .admin-nav__link {
+        justify-content: center;
+        padding: 16px;
+    }
+    .admin-sidebar__logo {
+        justify-content: center;
+    }
+    .admin-btn--outline {
+        padding: 12px;
+    }
+    .admin-btn--outline svg {
+        margin: 0;
+    }
+}
+
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ АДМИН-ПАНЕЛИ ===== */
+@media (max-width: 768px) {
+    /* 1. ИСПРАВЛЯЕМ СКРОЛЛ: разрешаем скроллить всей странице */
+    .admin-body {
+        height: auto;
+        overflow: auto;
+    }
+
+    .admin-layout {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .admin-main {
+        overflow-y: visible; /* Убираем внутренний скролл */
+        padding-bottom: 140px; /* Место, чтобы контент не прятался за кнопками */
+    }
+
+    /* 2. НИЖНЕЕ МЕНЮ (БЕЗ ИЗМЕНЕНИЙ) */
+    .admin-sidebar {
+        width: 100%;
+        height: 64px;
+        flex-direction: row;
+        padding: 0;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        background-color: var(--text);
+    }
+
+    .admin-sidebar__logo,
+    .admin-sidebar__bottom {
+        display: none;
+    }
+
+    .admin-nav {
+        flex-direction: row;
+        width: 100%;
+        padding: 0;
+        justify-content: space-around;
+        align-items: center;
+        flex-grow: 0;
+    }
+
+    .admin-nav__link {
+        flex-direction: column;
+        justify-content: center;
+        padding: 4px 2px;
+        margin-bottom: 0;
+        font-size: 10px;
+        line-height: 1.15;
+        gap: 3px;
+        flex: 1;
+        min-width: 0;
+        border-radius: 0;
+        text-align: center;
+        word-break: break-word;
+    }
+
+    .admin-nav__link svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    /* 3. ШАПКА КОНТЕНТА */
+    .admin-header {
+        padding: 20px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .admin-title {
+        font-size: 1.75rem;
+    }
+
+    .admin-btn--primary {
+        width: 100%;
+        justify-content: center;
+        padding: 14px;
+    }
+
+        /* 4. КАРТОЧКИ И ТАБЛИЦЫ */
+    .admin-content {
+        padding: 16px;
+    }
+
+        .admin-card__header {
+        padding: 16px;
+        flex-direction: row; /* Ставим элементы в строку */
+        align-items: center; /* Выравниваем по вертикали по центру */
+        justify-content: space-between; /* Название влево, корзина вправо */
+        gap: 12px;
+    }
+
+    .admin-card__header input {
+        flex: 1; /* Поле ввода занимает всё свободное место */
+        min-width: 0; /* Защита от вылезания за экран при длинном тексте */
+        font-size: 1.25rem !important;
+        background: transparent;
+        border: none;
+        padding: 0;
+    }
+
+    /* На всякий случай фиксируем кнопку, чтобы она не сжималась */
+    .admin-card__actions {
+        flex-shrink: 0; 
+        display: flex;
+        align-items: center;
+    }
+
+    .admin-card__body {
+        padding: 12px 16px;
+    }
+
+    .admin-table thead {
+        display: none;
+    }
+
+    /* Делаем строку гибкой (flex), чтобы название и цена были в одну линию */
+    .admin-table tr {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding: 0;
+        border-bottom: 1px solid var(--border-divider);
+        gap: 8px;
+    }
+
+    .admin-table td {
+        padding: 0;
+        border: none;
+        display: block;
+    }
+
+    /* Название услуги занимает всё свободное место */
+    .admin-table td:first-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Блок с ценой фиксированной ширины */
+    .admin-table td:nth-child(2) {
+        width: 90px;
+        flex-shrink: 0;
+    }
+
+    /* Убираем надпись "Цена:" (она больше не нужна) */
+    .admin-table td:nth-child(2)::before {
+        display: none; 
+    }
+
+    /* Корзина */
+    .admin-table td:last-child {
+        width: 36px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    /* "Призрачные" инпуты — без рамок и серого фона */
+    .admin-input {
+        background-color: transparent;
+        border: 1px solid transparent;
+        padding: 12px 8px;
+        font-size: 15px; 
+        width: 100%;
+        margin-bottom: 0;
+        border-radius: 6px;
+        text-overflow: ellipsis; /* Если текст длинный — будет троеточие */
+    }
+
+    /* Рамка появляется только при клике на поле */
+    .admin-input:focus {
+        background-color: var(--surface);
+        border-color: var(--accent);
+    }
+
+    /* Поле цены выравниваем по правому краю и делаем акцентным */
+    .admin-input--price {
+        text-align: right;
+        font-weight: 600;
+        color: var(--accent);
+        font-size: 15px;
+    }
+
+    .admin-icon-btn {
+        padding: 8px;
+        background: transparent;
+    }
+
+    .admin-icon-btn svg {
+        width: 18px;
+        height: 18px;
+        color: var(--text-soft);
+    }
+
+    .admin-icon-btn:active {
+        background-color: #fee2e2;
+    }
+
+    /* 5. КНОПКА СОХРАНЕНИЯ — ПРИБИВАЕМ К НИЗУ */
+    .admin-save-bar {
+        position: fixed;
+        bottom: 64px; /* Прямо над нижним меню */
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 12px 16px;
+        background-color: var(--bg);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+        z-index: 999; /* Чуть ниже нижнего меню */
+        display: flex;
+        justify-content: center;
+    }
+
+    .admin-save-bar .admin-btn {
+        width: 100%;
+        padding: 16px;
+    }
+}
+
+/* Скрываем кнопку выхода в боковом меню на ПК, чтобы не было дубля */
+@media (min-width: 769px) {
+    .admin-nav__link--exit {
+        display: none;
+    }
+}
+
+/* ===== ОТЗЫВЫ В АДМИНКЕ ===== */
+.review-admin-card .admin-card__header {
+    align-items: flex-start;
+}
+
+.review-admin-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.review-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.review-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.review-status--published {
+    background: #e6f4ea;
+    color: #2e7d32;
+}
+
+.review-status--pending {
+    background: #fff4e5;
+    color: #a65b00;
+}
+
+.review-admin-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.review-admin-reply {
+    width: 100%;
+    min-height: 60px;
+    resize: vertical;
+}
+
+@media (max-width: 768px) {
+    .review-admin-actions {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+    }
+}
+
+/* ===== СТАТИСТИКА ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.stat-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+.stat-card:hover {
+    border-color: var(--brass);
+    box-shadow: var(--shadow-soft);
+}
+.stat-card--accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+.stat-card--accent .stat-card__label,
+.stat-card--accent .stat-card__hint {
+    color: rgba(255,255,255,0.8);
+}
+.stat-card--accent .stat-card__value {
+    color: #fff;
+}
+.stat-card__label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.stat-card__value {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+.stat-card__hint {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* Адаптив для статистики */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .stat-card__value {
+        font-size: 2rem;
+    }
+}
+
+/* ===== СТАТИСТИКА: ТРЕНДЫ И ПЕРЕКЛЮЧАТЕЛИ ===== */
+
+/* Стрелочки тренда под карточками */
+.stat-card__trend {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+.stat-card__trend--up {
+    color: #2e7d32; /* Зелёный — рост */
+}
+.stat-card__trend--down {
+    color: #d9534f; /* Красный — падение */
+}
+.stat-card__trend--neutral {
+    color: var(--text-soft); /* Серый — нет изменений */
+}
+
+/* Переключатель периодов (7 дней / 30 дней / 3 месяца) */
+.period-switcher {
+    display: flex;
+    background-color: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px;
+    gap: 4px;
+}
+.period-btn {
+    background: none;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.period-btn:hover {
+    color: var(--text);
+}
+.period-btn.active {
+    background-color: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* ===== АНАЛИТИКА: СЕТКА И ЭЛЕМЕНТЫ ===== */
+
+/* Сетка из 3 блоков (Топ страниц, Источники, Дни) */
+.stats-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* Элемент списка (страница или источник) */
+.analytics-item {
+    margin-bottom: 16px;
+}
+.analytics-item:last-child {
+    margin-bottom: 0;
+}
+.analytics-item__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+.analytics-item__label {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+}
+.analytics-item__value {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Прогресс-бар (полоска заполнения) */
+.analytics-bar__track {
+    height: 6px;
+    background-color: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.analytics-bar__fill {
+    height: 100%;
+    background-color: var(--accent);
+    border-radius: 999px;
+    transition: width 0.6s ease; /* Плавная анимация при загрузке */
+}
+
+/* ===== ДНИ НЕДЕЛИ (СТОЛБИКИ) ===== */
+.weekdays-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 140px;
+    padding-top: 10px;
+    gap: 8px;
+}
+.weekday-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    justify-content: flex-end;
+}
+.weekday-bar {
+    width: 100%;
+    max-width: 32px;
+    background-color: var(--accent);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.6s ease;
+    position: relative;
+}
+/* Подсказка при наведении на столбик */
+.weekday-bar::after {
+    content: attr(data-value);
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.weekday-bar:hover::after {
+    opacity: 1;
+}
+.weekday-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ===== АДАПТИВ ДЛЯ СТАТИСТИКИ ===== */
+@media (max-width: 1024px) {
+    .stats-analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .stats-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    .period-switcher {
+        width: 100%;
+        justify-content: center;
+    }
+    .stats-analytics-grid .admin-card__header,
+    #tab-stats .admin-card:has(.period-switcher) .admin-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* ===== НОВЫЕ И ВЕРНУВШИЕСЯ ПОСЕТИТЕЛИ ===== */
+.stat-card--new {
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    border-color: #2e7d32;
+    color: #fff;
+}
+.stat-card--new .stat-card__label,
+.stat-card--new .stat-card__hint {
+    color: rgba(255, 255, 255, 0.85);
+}
+.stat-card--new .stat-card__value {
+    color: #fff;
+}
+
+.stat-card--returning {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+    border-color: #1565c0;
+    color: #fff;
+}
+.stat-card--returning .stat-card__label,
+.stat-card--returning .stat-card__hint {
+    color: rgba(255, 255, 255, 0.85);
+}
+.stat-card--returning .stat-card__value {
+    color: #fff;
+}
+
+/* ===== БЕЙДЖ ЗАЯВОК В МЕНЮ ===== */
+.admin-nav__link {
+    position: relative;
+}
+
+.admin-nav__badge {
+    margin-left: auto;
+    background-color: #d9534f;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .admin-nav__badge {
+        position: absolute;
+        top: 4px;
+        right: 12px;
+        margin-left: 0;
+        min-width: 18px;
+        height: 18px;
+        font-size: 10px;
+        padding: 0 5px;
+    }
+}
+
+/* ===== КАРТОЧКИ ЗАЯВОК В АДМИНКЕ ===== */
+.request-admin-card .admin-card__header {
+    align-items: flex-start;
+}
+
+.request-admin-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.request-admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.request-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.request-status--new {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.request-status--read {
+    background: #fff4e5;
+    color: #a65b00;
+}
+
+.request-status--done {
+    background: #e6f4ea;
+    color: #2e7d32;
+}
+
+.request-admin-phone {
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.request-admin-phone:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .request-admin-actions {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-start;
+    }
+}

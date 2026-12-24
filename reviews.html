@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы | Ателье Оренбург</title>
+    <meta name="description" content="Отзывы клиентов ателье в Оренбурге. Реальные оценки, фото работ, ответы мастера.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">Ателье<span class="logo__sep">·</span>Оренбург</a>
+            <nav class="nav" id="nav">
+                <button class="nav__close" id="closeMenuBtn" aria-label="Закрыть меню">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <a href="index.html#services" class="nav__link">Услуги</a>
+                <a href="index.html#price" class="nav__link">Прайс</a>
+                <a href="reviews.html" class="nav__link active">Отзывы</a>
+                <a href="index.html" class="nav__link">Вопросы</a>
+                <a href="index.html#contacts" class="nav__link">Контакты</a>
+            </nav>
+            <div class="header__right">
+                <a href="tel:+79226214535" class="header__phone">
+                    <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span class="header__phone-text">8-922-621-45-35</span>
+                </a>
+                <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="reviews-page">
+        <div class="container">
+            <!-- Шапка страницы со статистикой -->
+            <div class="reviews-hero">
+                <div>
+                    <h1 class="reviews-hero__title section-title">Отзывы наших клиентов</h1>
+                    <p class="reviews-hero__subtitle">Нам важно ваше мнение. Оно помогает нам становиться лучше. Расскажите о вашем заказе — это поможет другим клиентам.</p>
+                </div>
+                <div class="reviews-stats">
+                    <div class="review-stat">
+                        <strong id="avgRating">—</strong>
+                        <span>средний рейтинг</span>
+                    </div>
+                    <div class="review-stat">
+                        <strong id="reviewsCount">0</strong>
+                        <span>отзывов</span>
+                    </div>
+                    <div class="review-stat">
+                        <strong id="recommendPercent">—</strong>
+                        <span>рекомендуют</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель управления: поиск, фильтр, сортировка -->
+            <div class="reviews-controls">
+                <div class="reviews-search">
+                    <input type="text" id="reviewsSearch" placeholder="🔍 Поиск по имени или тексту...">
+                </div>
+                <select id="reviewsRatingFilter" class="reviews-select">
+                    <option value="all">Все оценки</option>
+                    <option value="5">5 звёзд</option>
+                    <option value="4">4 звезды</option>
+                    <option value="3">3 звезды</option>
+                    <option value="2">2 звезды</option>
+                    <option value="1">1 звезда</option>
+                </select>
+                <select id="reviewsSort" class="reviews-select">
+                    <option value="new">Сначала новые</option>
+                    <option value="old">Сначала старые</option>
+                    <option value="high">С высоким рейтингом</option>
+                </select>
+            </div>
+
+            <!-- Сетка отзывов -->
+            <div class="reviews-grid" id="reviews-container">
+                <!-- Сюда JavaScript вставит карточки отзывов -->
+            </div>
+
+            <!-- Кнопка "Показать ещё" -->
+            <div class="reviews-more">
+                <button id="loadMoreBtn" class="btn btn--secondary" style="display: none;">Показать ещё</button>
+            </div>
+
+            <!-- Нижний CTA -->
+            <div class="reviews-bottom-cta">
+                <h2 class="reviews-bottom-cta__title">Остались вопросы?</h2>
+                <p class="reviews-bottom-cta__text">Напишите нам — расскажем подробнее о наших услугах</p>
+                <button class="btn btn--primary" data-open-review>Оставить отзыв</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ОСТАВИТЬ ОТЗЫВ -->
+    <div class="modal" id="reviewModal" aria-hidden="true">
+        <div class="modal__overlay" id="reviewModalOverlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="closeReviewBtn" aria-label="Закрыть">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h2 class="modal__title">Оставить отзыв</h2>
+            <form id="reviewForm">
+                <div class="admin-form-group">
+                    <label class="review-label" for="reviewName">Ваше имя</label>
+                    <input type="text" id="reviewName" required maxlength="50" placeholder="Например, Анна">
+                </div>
+                <div class="admin-form-group">
+                    <label class="review-label">Ваша оценка</label>
+                    <div class="rating-picker" id="ratingPicker">
+                        <button type="button" class="rating-star" data-rating="1">★</button>
+                        <button type="button" class="rating-star" data-rating="2">★</button>
+                        <button type="button" class="rating-star" data-rating="3">★</button>
+                        <button type="button" class="rating-star" data-rating="4">★</button>
+                        <button type="button" class="rating-star active" data-rating="5">★</button>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label class="review-label" for="reviewText">Ваш отзыв</label>
+                    <textarea id="reviewText" rows="5" required maxlength="1000" placeholder="Расскажите о вашем заказе..."></textarea>
+                    <div class="word-progress"><div class="word-progress__bar" id="wordProgressBar"></div></div>
+                    <div class="word-count" id="wordCount">0 / 5 слов</div>
+                </div>
+
+                <!-- Загрузка фото -->
+                <div class="photo-upload">
+                    <label class="photo-upload__label" for="reviewPhotoInput">
+                        <span class="photo-upload__icon">📷</span>
+                        <span class="photo-upload__text">Прикрепить фото результата</span>
+                        <span class="photo-upload__hint">не обязательно</span>
+                    </label>
+                    <input type="file" id="reviewPhotoInput" class="photo-upload__input" accept="image/jpeg,image/png,image/webp">
+                    <div class="photo-upload__preview" id="photoPreview" hidden>
+                        <img id="photoPreviewImg" alt="Превью фото">
+                        <button type="button" class="photo-upload__remove" id="photoRemoveBtn">✕</button>
+                    </div>
+                    <div class="photo-upload__error" id="photoError"></div>
+                </div>
+
+                <!-- Honeypot (ловушка для ботов) -->
+                <div class="review-honeypot" aria-hidden="true">
+                    <label>Не заполняйте это поле
+                        <input type="text" id="reviewWebsite" tabindex="-1" autocomplete="off">
+                    </label>
+                </div>
+
+                <div class="admin-error" id="reviewError"></div>
+                <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 16px;">Отправить отзыв</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <a href="index.html" class="footer__logo">Ателье<span class="logo__sep">·</span>Оренбург</a>
+                    <p class="footer__tagline">Пошив и ремонт одежды. Фабрика идей в Оренбурге.</p>
+                </div>
+                <div>
+                    <h3 class="footer__heading">Навигация</h3>
+                    <div class="footer__socials">
+                        <a href="index.html" class="footer__social">На главную</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© <span id="current-year">2026</span> Ателье | Оренбург. Все права защищены.</p>
+                <div class="footer__bottom-links">
+                    <a href="privacy.html" class="footer__bottom-link">Политика конфиденциальности</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- СКРИПТЫ -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/reviews.js"></script>
+</body>
+</html>
