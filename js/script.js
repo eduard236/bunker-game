@@ -43,7 +43,8 @@ anchorLinks.forEach(link => {
         const targetId = href.substring(1);
         const targetElement = document.getElementById(targetId);
         if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const smooth = !document.documentElement.classList.contains('a11y-large');
+            targetElement.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
         }
     });
 });
@@ -375,7 +376,13 @@ function renderDynamicContent() {
     const heroTitleEl = document.querySelector('.hero__title');
     const heroSubEl = document.querySelector('.hero__subtitle');
 
-    if (heroTitleEl && textsData.heroTitle) heroTitleEl.innerHTML = textsData.heroTitle;
+    if (heroTitleEl && textsData.heroTitle) {
+        // Обычный заголовок может менять администратор. В режиме для слабовидящих
+        // вместо длинного слогана показываем короткое понятное описание.
+        heroTitleEl.innerHTML =
+            '<span class="a11y-normal">' + textsData.heroTitle + '</span>' +
+            '<span class="a11y-alt">Пошив и ремонт одежды в Оренбурге</span>';
+    }
     if (heroSubEl && textsData.heroSubtitle) heroSubEl.textContent = textsData.heroSubtitle;
 
     const defaultsServices =

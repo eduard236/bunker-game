@@ -202,10 +202,30 @@ async function renderSettingsAdmin() {
 
 document.getElementById('savePasswordBtn').addEventListener('click', async () => {
     const newPass = document.getElementById('newPasswordInput').value.trim();
-    if (newPass.length < 6) {
-        alert('Пароль должен быть не менее 6 символов!');
+    
+    // Проверка минимальной длины
+    if (newPass.length < 12) {
+        alert('Пароль должен быть не менее 12 символов!');
         return;
     }
+    
+    // Проверка сложности: должны быть и буквы, и цифры
+    const hasLetters = /[a-zA-Zа-яА-ЯёЁ]/.test(newPass);
+    const hasDigits = /\d/.test(newPass);
+    
+    if (!hasLetters || !hasDigits) {
+        alert('Пароль должен содержать и буквы, и цифры!');
+        return;
+    }
+    
+    const { data, error } = await _supabase.auth.updateUser({ password: newPass });
+    if (error) {
+        alert('Ошибка сохранения пароля: ' + error.message);
+    } else {
+        document.getElementById('newPasswordInput').value = '';
+        alert('Пароль успешно изменен! Теперь используйте его для входа.');
+    }
+});
     const { data, error } = await _supabase.auth.updateUser({ password: newPass });
     if (error) {
         alert('Ошибка сохранения пароля: ' + error.message);

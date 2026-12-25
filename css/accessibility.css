@@ -1,0 +1,2444 @@
+/* =========================================================
+   РЕЖИМ ДЛЯ СЛАБОВИДЯЩИХ
+   Обычный вид не меняется. Всё ниже включается классом
+   html.a11y-large — одной кнопкой «Крупный шрифт».
+   ========================================================= */
+
+/* ---------- Кнопка переключения: обычный вид ---------- */
+.a11y-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.a11y-toggle:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.a11y-toggle__icon {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+.a11y-toggle__text {
+    display: inline;
+}
+
+/* На узком планшете кнопка в шапке становится компактной, но остаётся понятной
+   по подсказке и подписи для экранного диктора. */
+@media (max-width: 1180px) and (min-width: 769px) {
+    .a11y-toggle {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        gap: 0;
+    }
+
+    .a11y-toggle__text {
+        display: none;
+    }
+}
+
+/* На телефоне в обычном виде — компактная кнопка «Аа» прямо в шапке.
+   Она не перекрывает кнопки и текст на странице. */
+@media (max-width: 768px) {
+    body.has-a11y-toggle {
+        padding-bottom: 0;
+    }
+
+    body.has-a11y-toggle .header__inner {
+        gap: 6px;
+    }
+
+    body.has-a11y-toggle .header__right {
+        gap: 2px;
+    }
+
+    .a11y-toggle {
+        width: 46px;
+        height: 46px;
+        min-height: 46px;
+        padding: 0;
+        gap: 0;
+        border: 2px solid var(--accent);
+        background: var(--surface);
+        color: var(--accent);
+        box-shadow: none;
+    }
+
+    .a11y-toggle:hover,
+    .a11y-toggle[aria-pressed="true"] {
+        background: var(--accent-hover);
+        color: #ffffff;
+    }
+
+    .a11y-toggle__icon {
+        font-size: 20px;
+    }
+
+    .a11y-toggle__text {
+        display: none;
+    }
+}
+
+/* =========================================================
+   ВКЛЮЧЁННЫЙ РЕЖИМ
+   ========================================================= */
+
+html.a11y-large {
+    --bg: #ffffff;
+    --bg-soft: #f2f2f2;
+    --surface: #ffffff;
+    --surface-alt: #ebebeb;
+    --text: #111111;
+    --text-muted: #222222;
+    --text-soft: #333333;
+    --text-ivory: #ffffff;
+    --text-ivory-dim: #f2f2f2;
+    --border: #444444;
+    --border-soft: #777777;
+    --border-divider: #888888;
+    --accent: #5a1326;
+    --accent-hover: #3b0a17;
+    --accent-soft: #6b1b2f;
+    --brass: #6b4a14;
+    --brass-soft: #ffe08a;
+    --vk: #004b87;
+    --overlay: rgba(0, 0, 0, 0.84);
+    --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --shadow-soft: none;
+    --shadow-card: none;
+    --shadow-float: none;
+    scroll-behavior: auto !important;
+}
+
+html.a11y-large body {
+    font-family: var(--font-sans) !important;
+    font-size: 24px !important;
+    line-height: 1.65 !important;
+    font-weight: 500 !important;
+    color: #111111 !important;
+    background: #ffffff !important;
+    padding-bottom: 0;
+    overflow-wrap: break-word !important;
+    -webkit-font-smoothing: auto !important;
+}
+
+/* Единая крупная типографика: все мелкие подписи и заголовки наследуют
+   читаемый размер, а ниже задаётся понятная иерархия. */
+html.a11y-large body * {
+    font-size: inherit !important;
+    line-height: inherit !important;
+    letter-spacing: normal !important;
+}
+
+html.a11y-large h1 {
+    font-family: var(--font-sans) !important;
+    font-size: 54px !important;
+    line-height: 1.13 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    hyphens: auto;
+}
+
+html.a11y-large h2 {
+    font-family: var(--font-sans) !important;
+    font-size: 40px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    hyphens: auto;
+}
+
+html.a11y-large h3 {
+    font-family: var(--font-sans) !important;
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+    hyphens: auto;
+}
+
+html.a11y-large h4 {
+    font-family: var(--font-sans) !important;
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large section {
+    padding: 56px 0 !important;
+}
+
+html.a11y-large #services,
+html.a11y-large #price,
+html.a11y-large #contacts,
+html.a11y-large .sweaters,
+html.a11y-large .how-to,
+html.a11y-large .trust-bar,
+html.a11y-large .footer {
+    scroll-margin-top: 185px !important;
+}
+
+html.a11y-large .container {
+    width: 100%;
+}
+
+html.a11y-large .section-title {
+    margin-bottom: 32px !important;
+}
+
+html.a11y-large a {
+    color: inherit;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 4px;
+}
+
+html.a11y-large .btn,
+html.a11y-large .cta-btn,
+html.a11y-large .messenger-btn,
+html.a11y-large .footer__legal-btn,
+html.a11y-large .footer__bottom-link,
+html.a11y-large .footer__admin-link,
+html.a11y-large .logo,
+html.a11y-large .footer__logo,
+html.a11y-large .btn:visited {
+    text-decoration: none !important;
+}
+
+html.a11y-large a:focus-visible,
+html.a11y-large button:focus-visible,
+html.a11y-large input:focus-visible,
+html.a11y-large select:focus-visible,
+html.a11y-large textarea:focus-visible,
+html.a11y-large [tabindex]:focus-visible {
+    outline: 4px solid #111111 !important;
+    outline-offset: 4px !important;
+    box-shadow: 0 0 0 7px #ffffff !important;
+    border-radius: 6px;
+}
+
+/* В упрощённом режиме убираем движения и декоративные эффекты. */
+html.a11y-large *,
+html.a11y-large *::before,
+html.a11y-large *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+html.a11y-large .btn:hover,
+html.a11y-large .service-card:hover,
+html.a11y-large .review-card:hover,
+html.a11y-large .sweaters__btn:hover,
+html.a11y-large .finder-bar__submit:hover,
+html.a11y-large .finder-chip:hover,
+html.a11y-large .review-card__photo:hover {
+    transform: none !important;
+}
+
+/* Служебные span для альтернативного текста видны только в этом режиме. */
+.a11y-alt {
+    display: none;
+}
+
+html.a11y-large .a11y-alt {
+    display: block !important;
+}
+
+html.a11y-large .a11y-normal {
+    display: none !important;
+}
+
+/* Оставляем только самое нужное для понимания и заказа. */
+html.a11y-large .why-us,
+html.a11y-large .sweaters__gallery,
+html.a11y-large .floating-container,
+html.a11y-large .service-card__icon,
+html.a11y-large .trust-bar__icon,
+html.a11y-large .holiday-banner__icon,
+html.a11y-large .review-card__quote,
+html.a11y-large .review-avatar,
+html.a11y-large .review-card__more,
+html.a11y-large .footer__divider,
+html.a11y-large .trust-bar::before,
+html.a11y-large .trust-bar::after {
+    display: none !important;
+}
+
+/* ---------- Кнопка уже в крупном режиме ---------- */
+html.a11y-large .a11y-toggle {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: 3px solid #111111 !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 800 !important;
+    min-height: 56px;
+    padding: 11px 18px;
+    gap: 12px !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .a11y-toggle:hover {
+    background: #5a1326 !important;
+    border-color: #5a1326 !important;
+}
+
+html.a11y-large .a11y-toggle__icon {
+    font-size: 24px !important;
+}
+
+html.a11y-large .a11y-toggle__text {
+    display: inline !important;
+}
+
+/* ---------- Шапка и меню ---------- */
+html.a11y-large .header {
+    background: #ffffff !important;
+    border-bottom: 3px solid #222222 !important;
+    padding: 14px 0 !important;
+}
+
+html.a11y-large .header__inner {
+    flex-wrap: wrap !important;
+    gap: 12px 20px !important;
+    align-items: center !important;
+}
+
+html.a11y-large .logo {
+    order: 1;
+    font-family: var(--font-sans) !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    line-height: 1.1 !important;
+}
+
+html.a11y-large .logo__sep {
+    color: #5a1326 !important;
+}
+
+html.a11y-large .header__right {
+    order: 2;
+    gap: 14px !important;
+}
+
+html.a11y-large .header__phone {
+    min-height: 48px;
+    padding: 6px 0 !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+
+html.a11y-large .header__phone-icon {
+    width: 28px !important;
+    height: 28px !important;
+    color: #5a1326 !important;
+}
+
+html.a11y-large .nav {
+    order: 3;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 8px 18px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid #777777 !important;
+}
+
+html.a11y-large .nav__link,
+html.a11y-large .nav__link--button {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 12px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: #111111 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 5px;
+    border-radius: 8px !important;
+}
+
+html.a11y-large .nav__link:hover,
+html.a11y-large .nav__link--button:hover,
+html.a11y-large .nav__link.active {
+    background: #f0f0f0 !important;
+    color: #5a1326 !important;
+}
+
+html.a11y-large .nav__close {
+    display: none !important;
+}
+
+/* ---------- Главный экран ---------- */
+html.a11y-large .hero {
+    padding: 48px 0 56px !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .hero__inner {
+    max-width: 1000px;
+}
+
+html.a11y-large .hero__title {
+    font-size: 54px !important;
+    line-height: 1.13 !important;
+    margin-bottom: 24px !important;
+}
+
+html.a11y-large .hero__title br {
+    display: none !important;
+}
+
+html.a11y-large .hero__subtitle {
+    max-width: none !important;
+    margin-bottom: 28px !important;
+    color: #222222 !important;
+}
+
+html.a11y-large .hero__buttons {
+    gap: 14px !important;
+}
+
+html.a11y-large .hero__hours {
+    margin-top: 26px !important;
+    color: #222222 !important;
+}
+
+html.a11y-large .hero__hours br {
+    display: none;
+}
+
+html.a11y-large .hero__request-btn {
+    min-height: 56px;
+    margin-top: 10px;
+    padding: 12px 20px !important;
+    border: 2px solid #5a1326 !important;
+    border-radius: 12px !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    background: #ffffff !important;
+    color: #5a1326 !important;
+}
+
+html.a11y-large .holiday-banner {
+    display: block !important;
+    padding: 22px 24px !important;
+    margin: 26px 0 !important;
+    border: 3px solid #5a1326 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+
+html.a11y-large .holiday-banner__text {
+    color: #111111 !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
+}
+
+html.a11y-large .holiday-banner__text strong {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #5a1326 !important;
+}
+
+/* ---------- Кнопки ---------- */
+html.a11y-large .btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 14px 24px !important;
+    border-radius: 12px !important;
+    border-width: 2px !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    text-align: center;
+}
+
+html.a11y-large .btn--primary {
+    background: #5a1326 !important;
+    border-color: #5a1326 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .btn--primary:hover {
+    background: #3b0a17 !important;
+    border-color: #3b0a17 !important;
+}
+
+html.a11y-large .btn--secondary {
+    background: #ffffff !important;
+    border-color: #5a1326 !important;
+    color: #5a1326 !important;
+}
+
+html.a11y-large .btn--secondary:hover {
+    background: #f5e9ec !important;
+}
+
+/* ---------- Наши услуги ---------- */
+html.a11y-large .services {
+    background: #ffffff !important;
+}
+
+html.a11y-large .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+}
+
+html.a11y-large .service-card {
+    background: #ffffff !important;
+    border: 2px solid #555555 !important;
+    border-radius: 16px !important;
+    padding: 26px !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .service-card__title {
+    margin-bottom: 8px !important;
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .service-card__text {
+    color: #222222 !important;
+}
+
+/* ---------- Полоса опыта ---------- */
+html.a11y-large .trust-bar {
+    padding: 30px 0 !important;
+    background: #4a1020 !important;
+    overflow: visible !important;
+}
+
+html.a11y-large .trust-bar__inner {
+    display: block !important;
+}
+
+html.a11y-large .trust-bar__title {
+    font-family: var(--font-sans) !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .trust-bar__subtitle {
+    margin-top: 4px;
+    color: #f3f3f3 !important;
+}
+
+/* ---------- Свитера на заказ ---------- */
+html.a11y-large .sweaters {
+    background: #ffffff !important;
+}
+
+html.a11y-large .sweaters__card {
+    display: block !important;
+    max-width: none !important;
+    padding: 30px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+
+html.a11y-large .sweaters__title {
+    margin-bottom: 10px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 38px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+}
+
+html.a11y-large .sweaters__subtitle {
+    margin-bottom: 22px !important;
+    color: #222222 !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+}
+
+html.a11y-large .sweaters__list {
+    gap: 12px !important;
+    margin-bottom: 26px !important;
+    padding-left: 1.15em !important;
+    list-style: disc !important;
+}
+
+html.a11y-large .sweaters__list li {
+    display: list-item !important;
+    padding-left: 0 !important;
+    color: #111111 !important;
+    line-height: 1.55 !important;
+    list-style: disc !important;
+}
+
+html.a11y-large .sweaters__list li svg {
+    display: none !important;
+}
+
+html.a11y-large .sweaters__btn-wrapper {
+    display: block !important;
+    width: 100% !important;
+}
+
+html.a11y-large .sweaters__btn {
+    width: 100%;
+    min-height: 60px;
+    justify-content: center;
+    background: #5a1326 !important;
+    border: 2px solid #5a1326 !important;
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    padding: 14px 20px !important;
+    border-radius: 12px !important;
+    white-space: normal !important;
+}
+
+html.a11y-large .sweaters__menu {
+    min-width: 100% !important;
+    background: #ffffff !important;
+    border: 2px solid #444444 !important;
+    box-shadow: none !important;
+    padding: 8px !important;
+}
+
+html.a11y-large .sweaters__menu-link {
+    min-height: 56px;
+    padding: 12px 16px !important;
+    border: 2px solid #777777;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    color: #111111 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .sweaters__menu-link svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+html.a11y-large .sweaters__note {
+    margin-top: 18px !important;
+    color: #333333 !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- Как заказать ---------- */
+html.a11y-large .steps {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+}
+
+html.a11y-large .steps::before {
+    display: none !important;
+}
+
+html.a11y-large .step {
+    display: block !important;
+    padding: 24px !important;
+    border: 2px solid #555555 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+
+html.a11y-large .step__number {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 56px !important;
+    height: 56px !important;
+    margin: 0 0 12px !important;
+    border-radius: 50%;
+    background: #5a1326 !important;
+    color: #ffffff !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+}
+
+html.a11y-large .step__title {
+    margin-bottom: 8px !important;
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .step__text {
+    color: #222222 !important;
+}
+
+/* ---------- Прайс и умный поиск ---------- */
+html.a11y-large .price {
+    background: #ffffff !important;
+}
+
+html.a11y-large .finder-bar--in-price {
+    padding: 28px !important;
+    margin-bottom: 30px !important;
+    border: 3px solid #444444 !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .finder-bar__inner {
+    gap: 16px !important;
+}
+
+html.a11y-large .finder-bar__label {
+    font-family: var(--font-sans) !important;
+    font-size: 32px !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .finder-bar__sub {
+    margin-top: 0 !important;
+    color: #222222 !important;
+}
+
+html.a11y-large .finder-bar__form {
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+html.a11y-large .finder-bar__input {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 64px !important;
+    padding: 14px 18px !important;
+    border: 2px solid #333333 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    opacity: 1 !important;
+}
+
+html.a11y-large .finder-bar__input::placeholder {
+    color: #555555 !important;
+    opacity: 1 !important;
+}
+
+html.a11y-large .finder-bar__submit {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 60px !important;
+    padding: 14px 24px !important;
+    border: 2px solid #5a1326 !important;
+    border-radius: 12px !important;
+    background: #5a1326 !important;
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .finder-bar__submit-icon {
+    width: 26px !important;
+    height: 26px !important;
+}
+
+html.a11y-large .finder-bar__chips-block {
+    gap: 10px !important;
+}
+
+html.a11y-large .finder-bar__chips-label {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #333333 !important;
+}
+
+html.a11y-large .finder-bar__chips {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    scroll-snap-type: none !important;
+}
+
+html.a11y-large .finder-chip {
+    flex: 0 1 auto !important;
+    min-height: 54px !important;
+    padding: 12px 18px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    text-align: left;
+}
+
+html.a11y-large .finder-chip:hover {
+    background: #f5e9ec !important;
+    border-color: #5a1326 !important;
+    color: #5a1326 !important;
+}
+
+html.a11y-large .accordion {
+    margin-bottom: 14px !important;
+    border: 2px solid #555555 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+html.a11y-large .accordion:hover {
+    border-color: #222222 !important;
+}
+
+html.a11y-large .accordion__header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 68px;
+    padding: 16px 20px !important;
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    text-align: left !important;
+    font-size: 26px !important;
+    line-height: 1.35 !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .accordion__header:hover {
+    background: #eaeaea !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .accordion__icon {
+    flex: 0 0 auto;
+    width: 44px !important;
+    height: 44px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #444444 !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .accordion__content {
+    background: #ffffff !important;
+}
+
+html.a11y-large .price-list {
+    margin: 0 !important;
+    padding: 0 20px !important;
+}
+
+html.a11y-large .price-list li {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 17px 0 !important;
+    border-bottom: 1px solid #aaaaaa !important;
+    color: #111111 !important;
+    line-height: 1.5 !important;
+}
+
+html.a11y-large .price-list li > span:first-child {
+    position: static !important;
+    flex: 1 1 auto;
+    max-width: none !important;
+}
+
+html.a11y-large .price-list li > span:first-child::after {
+    display: none !important;
+}
+
+html.a11y-large .price-list li > span:last-child {
+    position: static !important;
+    flex: 0 0 auto;
+    color: #5a1326 !important;
+    font-weight: 800 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    background: none !important;
+    padding: 0 !important;
+}
+
+html.a11y-large .price-note,
+html.a11y-large .price-disclaimer {
+    color: #222222 !important;
+    font-weight: 600 !important;
+}
+
+html.a11y-large .price-disclaimer {
+    margin-top: 24px !important;
+    padding: 18px 20px !important;
+    border: 2px solid #5a1326 !important;
+    border-radius: 12px !important;
+    background: #f7eef0 !important;
+    color: #111111 !important;
+}
+
+/* ---------- Призыв связаться после прайса ---------- */
+html.a11y-large .cta-after-price {
+    margin-top: 28px !important;
+    padding: 32px 24px !important;
+    border-radius: 16px !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .cta-after-price__title {
+    margin-bottom: 12px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .cta-after-price__text {
+    color: #f4f4f4 !important;
+}
+
+html.a11y-large .cta-after-price__buttons {
+    gap: 12px !important;
+}
+
+html.a11y-large .cta-btn {
+    min-height: 58px;
+    padding: 14px 22px !important;
+    border-width: 2px !important;
+    border-radius: 12px !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .cta-btn--phone {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .cta-btn--max,
+html.a11y-large .cta-btn--vk {
+    background: transparent !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+/* ---------- Контакты ---------- */
+html.a11y-large .contacts {
+    padding: 56px 0 !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .contacts__layout {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+}
+
+html.a11y-large .contacts__map-block,
+html.a11y-large .contacts__block {
+    padding: 24px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .contacts__subtitle {
+    margin-bottom: 14px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .contacts__address {
+    color: #111111 !important;
+    line-height: 1.55 !important;
+}
+
+html.a11y-large .contacts__map {
+    display: inline-flex !important;
+    position: static !important;
+    align-items: center;
+    justify-content: center;
+    width: auto !important;
+    max-width: 100%;
+    height: auto !important;
+    min-height: 58px;
+    margin: 18px 0 !important;
+    padding: 14px 20px !important;
+    border: 2px solid #5a1326 !important;
+    border-radius: 12px !important;
+    background: #5a1326 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    overflow: visible !important;
+}
+
+html.a11y-large .contacts__map iframe {
+    display: none !important;
+}
+
+html.a11y-large .contacts__map-hint {
+    position: static !important;
+    left: auto !important;
+    bottom: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    text-align: center;
+}
+
+html.a11y-large .contacts__map-note {
+    margin-top: 0 !important;
+    color: #111111 !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+}
+
+html.a11y-large .contacts__phones {
+    margin-bottom: 14px !important;
+}
+
+html.a11y-large .contacts__phone {
+    display: inline-block;
+    color: #5a1326 !important;
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 5px;
+}
+
+html.a11y-large .contacts__phone-note,
+html.a11y-large .contacts__hint,
+html.a11y-large .contacts__schedule,
+html.a11y-large .contacts__schedule-note {
+    color: #222222 !important;
+}
+
+html.a11y-large .contacts__messengers {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px !important;
+    margin-top: 18px !important;
+}
+
+html.a11y-large .messenger-btn {
+    min-height: 56px;
+    padding: 12px 20px !important;
+    border: 2px solid #333333 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+}
+
+html.a11y-large .messenger-btn svg {
+    width: 26px !important;
+    height: 26px !important;
+}
+
+/* ---------- Подвал ---------- */
+html.a11y-large .footer {
+    padding: 46px 0 28px !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .footer__grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+}
+
+html.a11y-large .footer__logo {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-family: var(--font-sans) !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .footer__logo .logo__sep {
+    color: #ffd77a !important;
+}
+
+html.a11y-large .footer__tagline,
+html.a11y-large .footer__legal-text {
+    color: #f2f2f2 !important;
+    line-height: 1.55 !important;
+    max-width: none !important;
+}
+
+html.a11y-large .footer__col {
+    max-width: none !important;
+}
+
+html.a11y-large .footer__heading {
+    margin-bottom: 10px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .footer__legal-links {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 12px !important;
+    margin-top: 18px !important;
+}
+
+html.a11y-large .footer__legal-btn {
+    min-height: 54px;
+    padding: 11px 18px !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .footer__legal-btn svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+html.a11y-large .footer__bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    margin-top: 30px !important;
+    padding-top: 22px !important;
+    border-top: 1px solid #bbbbbb !important;
+}
+
+html.a11y-large .footer__copyright {
+    color: #f2f2f2 !important;
+}
+
+html.a11y-large .footer__bottom-links {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px !important;
+}
+
+html.a11y-large .footer__bottom-link,
+html.a11y-large .footer__admin-link {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 46px;
+    padding: 4px 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    text-align: left;
+}
+
+/* ---------- Модальные окна и формы ---------- */
+html.a11y-large .modal {
+    padding: 18px !important;
+}
+
+html.a11y-large .modal__content:not(.finder-modal__content) {
+    width: 100%;
+    max-width: 900px !important;
+    max-height: 94vh !important;
+    max-height: 94dvh !important;
+    padding: 34px !important;
+    border: 3px solid #333333 !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .modal__title {
+    margin-bottom: 24px !important;
+    padding-right: 56px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .modal__close {
+    top: 16px !important;
+    right: 16px !important;
+    width: 56px !important;
+    height: 56px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .modal__close svg {
+    width: 28px !important;
+    height: 28px !important;
+}
+
+html.a11y-large .admin-form-group input,
+html.a11y-large .admin-form-group textarea,
+html.a11y-large .admin-form-group select,
+html.a11y-large .review-label,
+html.a11y-large .request-input,
+html.a11y-large .request-select,
+html.a11y-large .reviews-search input,
+html.a11y-large .reviews-select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    min-height: 60px !important;
+    height: auto !important;
+    padding: 14px 16px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 24px !important;
+    line-height: 1.45 !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .request-input::placeholder,
+html.a11y-large .admin-form-group input::placeholder,
+html.a11y-large .admin-form-group textarea::placeholder,
+html.a11y-large .reviews-search input::placeholder {
+    color: #555555 !important;
+    opacity: 1 !important;
+}
+
+html.a11y-large textarea {
+    min-height: 160px !important;
+    resize: vertical;
+}
+
+html.a11y-large .admin-form-group {
+    margin-bottom: 20px !important;
+}
+
+html.a11y-large .admin-form-group label {
+    display: block;
+    margin-bottom: 8px !important;
+    font-weight: 700 !important;
+    color: #111111 !important;
+}
+
+/* ---------- Умный поиск внутри модального окна ---------- */
+html.a11y-large .finder-modal__content {
+    max-width: 880px !important;
+    padding: 28px !important;
+    border: 3px solid #333333 !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .finder-modal__top {
+    margin-bottom: 14px !important;
+    padding-right: 58px !important;
+}
+
+html.a11y-large .finder-modal__back {
+    min-height: 56px !important;
+    padding: 10px 18px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .finder-modal__step-info {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #222222 !important;
+}
+
+html.a11y-large .finder-modal__query {
+    margin-bottom: 16px !important;
+    padding: 12px 16px !important;
+    border: 2px solid #777777 !important;
+    border-left: 5px solid #5a1326 !important;
+    border-radius: 10px !important;
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    font-size: 22px !important;
+    line-height: 1.5 !important;
+}
+
+html.a11y-large .finder-modal__body {
+    padding-right: 6px !important;
+}
+
+html.a11y-large .finder-modal__disclaimer {
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+    border-top: 2px solid #555555 !important;
+    color: #111111 !important;
+    font-size: 22px !important;
+    line-height: 1.45 !important;
+    font-weight: 600 !important;
+}
+
+html.a11y-large .finder-question__title {
+    margin-bottom: 14px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 34px !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .finder-question__subtitle {
+    margin: 0 0 18px !important;
+    color: #222222 !important;
+}
+
+html.a11y-large .finder-options {
+    gap: 12px !important;
+}
+
+html.a11y-large .finder-option {
+    min-height: 64px !important;
+    padding: 15px 18px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .finder-option:hover {
+    border-color: #5a1326 !important;
+    background: #f7eef0 !important;
+}
+
+html.a11y-large .finder-option__hint {
+    color: #333333 !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+}
+
+html.a11y-large .finder-result__lead,
+html.a11y-large .finder-advice-text p,
+html.a11y-large .finder-advice__list {
+    color: #111111 !important;
+    line-height: 1.6 !important;
+}
+
+html.a11y-large .finder-result__item {
+    padding: 16px 18px !important;
+    border-bottom: 2px solid #888888 !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .finder-result__name {
+    color: #111111 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .finder-result__category {
+    margin-top: 5px !important;
+    color: #333333 !important;
+    font-size: 22px !important;
+    line-height: 1.4 !important;
+}
+
+html.a11y-large .finder-result__price {
+    color: #5a1326 !important;
+    font-size: 28px !important;
+    line-height: 1.35 !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .finder-result__note,
+html.a11y-large .analytics-footnote {
+    color: #222222 !important;
+    line-height: 1.55 !important;
+}
+
+html.a11y-large .finder-result__notfound,
+html.a11y-large .finder-source-note,
+html.a11y-large .finder-correction {
+    padding: 14px 16px !important;
+    border: 2px solid #777777 !important;
+    border-radius: 10px !important;
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+    line-height: 1.5 !important;
+}
+
+html.a11y-large .finder-result__no-service {
+    border-left: 6px solid #5a1326 !important;
+}
+
+html.a11y-large .finder-result__actions {
+    gap: 12px !important;
+}
+
+html.a11y-large .finder-result__actions .btn {
+    flex: 1 1 100%;
+}
+
+/* ---------- Страница отзывов ---------- */
+html.a11y-large .reviews-page {
+    padding: 40px 0 56px !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .reviews-hero {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    margin-bottom: 30px !important;
+}
+
+html.a11y-large .reviews-hero__subtitle {
+    max-width: none !important;
+    margin-bottom: 0 !important;
+    color: #222222 !important;
+}
+
+html.a11y-large .reviews-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+}
+
+html.a11y-large .review-stat {
+    padding: 18px !important;
+    border: 2px solid #555555 !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    text-align: left !important;
+}
+
+html.a11y-large .review-stat strong {
+    margin-bottom: 6px !important;
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+    font-weight: 800 !important;
+    color: #5a1326 !important;
+}
+
+html.a11y-large .review-stat span {
+    color: #222222 !important;
+}
+
+html.a11y-large .reviews-controls {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    margin-bottom: 26px !important;
+}
+
+html.a11y-large .reviews-grid {
+    columns: 1 !important;
+    column-gap: 0 !important;
+}
+
+html.a11y-large .review-card {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 22px !important;
+    padding: 24px !important;
+    border: 2px solid #555555 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .review-card__top {
+    flex-wrap: wrap;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+}
+
+html.a11y-large .review-card__name {
+    font-family: var(--font-sans) !important;
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .review-verified {
+    padding: 4px 9px !important;
+    border: 2px solid #5a1326 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #5a1326 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+}
+
+html.a11y-large .review-card__date {
+    margin-top: 4px !important;
+    color: #333333 !important;
+}
+
+html.a11y-large .review-stars {
+    gap: 4px !important;
+    margin-bottom: 12px !important;
+}
+
+html.a11y-large .review-stars .filled {
+    color: #7a4a00 !important;
+}
+
+html.a11y-large .review-stars .empty {
+    color: #b4b4b4 !important;
+}
+
+html.a11y-large .review-card__text {
+    margin-bottom: 10px !important;
+    color: #111111 !important;
+    line-height: 1.65 !important;
+    white-space: pre-wrap !important;
+}
+
+html.a11y-large .review-card__text.is-collapsed {
+    display: block !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: initial !important;
+}
+
+html.a11y-large .review-card__reply {
+    margin-top: 16px !important;
+    padding: 16px !important;
+    border-left: 6px solid #5a1326 !important;
+    border-radius: 0 12px 12px 0 !important;
+    background: #f2f2f2 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .review-card__photo {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-top: 14px !important;
+    border: 2px solid #555555 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+html.a11y-large .review-card__photo img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+html.a11y-large .reviews-bottom-cta {
+    margin-top: 10px !important;
+    padding: 30px 24px !important;
+    border-radius: 16px !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .reviews-bottom-cta__title {
+    margin-bottom: 10px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .reviews-bottom-cta__text {
+    margin-bottom: 20px !important;
+    color: #f2f2f2 !important;
+}
+
+/* ---------- Заявка на звонок ---------- */
+html.a11y-large .request-page {
+    padding: 40px 0 56px !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .request-page__title {
+    margin-bottom: 18px !important;
+}
+
+html.a11y-large .request-page__lead {
+    max-width: none !important;
+    margin-bottom: 26px !important;
+    color: #222222 !important;
+    line-height: 1.6 !important;
+}
+
+html.a11y-large .request-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px !important;
+    min-width: 0 !important;
+}
+
+html.a11y-large .request-card,
+html.a11y-large .request-side {
+    min-width: 0 !important;
+    padding: 26px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .request-field {
+    margin-bottom: 24px !important;
+}
+
+html.a11y-large .request-label {
+    margin-bottom: 8px !important;
+    color: #111111 !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .request-hint {
+    margin-top: 8px !important;
+    color: #333333 !important;
+    line-height: 1.5 !important;
+}
+
+html.a11y-large .request-input:focus,
+html.a11y-large .reviews-search input:focus,
+html.a11y-large .reviews-select:focus,
+html.a11y-large .admin-form-group input:focus,
+html.a11y-large .admin-form-group textarea:focus {
+    outline: 4px solid #111111 !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 7px #ffffff !important;
+    border-color: #111111 !important;
+}
+
+html.a11y-large .request-textarea {
+    min-height: 170px !important;
+}
+
+html.a11y-large .time-mode-group {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+}
+
+html.a11y-large .time-mode-option {
+    min-height: 58px;
+    padding: 14px 16px !important;
+    border: 2px solid #555555 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    line-height: 1.4 !important;
+}
+
+html.a11y-large .time-mode-option:has(input:checked) {
+    border-color: #5a1326 !important;
+    background: #f5e9ec !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .time-mode-option input[type="radio"],
+html.a11y-large .request-checkbox-label input[type="checkbox"] {
+    width: 28px !important;
+    height: 28px !important;
+    margin-top: 2px !important;
+    flex: 0 0 auto;
+    accent-color: #5a1326 !important;
+}
+
+html.a11y-large .request-agree {
+    margin: 20px 0 24px !important;
+}
+
+html.a11y-large .request-checkbox-label {
+    gap: 12px !important;
+    color: #111111 !important;
+    line-height: 1.55 !important;
+}
+
+html.a11y-large .request-checkbox-label a {
+    color: #5a1326 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .request-submit {
+    width: 100% !important;
+}
+
+html.a11y-large .request-success__icon {
+    width: 68px !important;
+    height: 68px !important;
+    font-size: 36px !important;
+    border: 2px solid #2e7d32 !important;
+}
+
+html.a11y-large .request-success__title {
+    margin-bottom: 14px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 36px !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+}
+
+html.a11y-large .request-success__text {
+    color: #222222 !important;
+    line-height: 1.6 !important;
+}
+
+html.a11y-large .request-side .contacts__phones {
+    margin-bottom: 14px !important;
+}
+
+html.a11y-large .request-side .contacts__phone {
+    font-size: 30px !important;
+    color: #5a1326 !important;
+    font-weight: 800 !important;
+}
+
+/* ---------- Политика конфиденциальности ---------- */
+html.a11y-large .legal-page {
+    padding: 40px 0 56px !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .legal-content {
+    max-width: none !important;
+    padding: 32px !important;
+    border: 2px solid #444444 !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+}
+
+html.a11y-large .legal-content h2 {
+    margin-top: 38px !important;
+    margin-bottom: 14px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    font-weight: 800 !important;
+    color: #111111 !important;
+}
+
+html.a11y-large .legal-content p,
+html.a11y-large .legal-content li {
+    color: #111111 !important;
+    line-height: 1.7 !important;
+}
+
+html.a11y-large .legal-content p {
+    margin-bottom: 18px !important;
+}
+
+html.a11y-large .legal-content ul {
+    margin-bottom: 20px !important;
+    padding-left: 1.25em !important;
+}
+
+html.a11y-large .legal-content a {
+    color: #5a1326 !important;
+    font-weight: 700 !important;
+}
+
+html.a11y-large .legal-date {
+    margin-top: 36px !important;
+    padding-top: 20px !important;
+    border-top: 2px solid #777777 !important;
+    color: #333333 !important;
+}
+
+/* ---------- Телефон и планшет ---------- */
+@media (max-width: 900px) {
+    html.a11y-large h1,
+    html.a11y-large .hero__title {
+        font-size: 46px !important;
+    }
+
+    html.a11y-large h2 {
+        font-size: 36px !important;
+    }
+
+    html.a11y-large .services__grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 768px) {
+    html.a11y-large .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    html.a11y-large section {
+        padding: 40px 0 !important;
+    }
+
+    html.a11y-large #services,
+    html.a11y-large #price,
+    html.a11y-large #contacts,
+    html.a11y-large .sweaters,
+    html.a11y-large .how-to,
+    html.a11y-large .trust-bar,
+    html.a11y-large .footer {
+        scroll-margin-top: 154px !important;
+    }
+
+    html.a11y-large body.has-a11y-toggle {
+        padding-bottom: 0;
+    }
+
+    /* Шапка: логотип и меню. Телефон доступен в меню, hero и контактах. */
+    html.a11y-large .header {
+        padding: 10px 0 !important;
+    }
+
+    html.a11y-large .header__inner {
+        flex-wrap: wrap !important;
+        gap: 8px 12px !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+
+    html.a11y-large .logo {
+        font-size: 26px !important;
+        white-space: nowrap !important;
+    }
+
+    html.a11y-large .logo__sep {
+        margin: 0 4px !important;
+    }
+
+    html.a11y-large .header__phone {
+        display: none !important;
+    }
+
+    html.a11y-large .header__right {
+        display: contents !important;
+    }
+
+    html.a11y-large .burger {
+        display: flex !important;
+        order: 2 !important;
+        margin-left: auto !important;
+        width: 52px !important;
+        height: 52px !important;
+        z-index: 101 !important;
+    }
+
+    html.a11y-large .burger span {
+        width: 28px !important;
+        height: 3px !important;
+        background: #111111 !important;
+        gap: 6px !important;
+    }
+
+    html.a11y-large .nav {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 92px 20px 36px !important;
+        border-top: 0 !important;
+        background: #ffffff !important;
+        overflow-y: auto !important;
+        z-index: 99 !important;
+        transform: translateX(-100%);
+    }
+
+    html.a11y-large .nav.active {
+        transform: translateX(0) !important;
+    }
+
+    html.a11y-large .nav__close {
+        display: flex !important;
+        position: absolute !important;
+        top: 20px !important;
+        right: 20px !important;
+        width: 52px !important;
+        height: 52px !important;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #444444 !important;
+        border-radius: 12px !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+    }
+
+    html.a11y-large .nav__close svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    html.a11y-large .nav__link,
+    html.a11y-large .nav__link--button {
+        width: 100% !important;
+        min-height: 62px !important;
+        justify-content: center !important;
+        padding: 14px 16px !important;
+        border: 2px solid #555555 !important;
+        border-radius: 14px !important;
+        background: #ffffff !important;
+        font-size: 28px !important;
+        text-align: center !important;
+        text-decoration: none !important;
+        white-space: normal !important;
+    }
+
+    html.a11y-large .a11y-toggle {
+        position: static !important;
+        order: 3 !important;
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 58px !important;
+        padding: 10px 18px !important;
+        justify-content: center !important;
+        font-size: 24px !important;
+        border: 3px solid #111111 !important;
+        box-shadow: none !important;
+    }
+
+    html.a11y-large h1,
+    html.a11y-large .hero__title {
+        font-size: 36px !important;
+    }
+
+    html.a11y-large h2 {
+        font-size: 32px !important;
+    }
+
+    html.a11y-large h3,
+    html.a11y-large .service-card__title,
+    html.a11y-large .step__title,
+    html.a11y-large .contacts__subtitle {
+        font-size: 28px !important;
+    }
+
+    html.a11y-large .hero {
+        padding: 32px 0 40px !important;
+    }
+
+    html.a11y-large .hero__buttons {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    html.a11y-large .hero__buttons .btn {
+        width: 100% !important;
+    }
+
+    html.a11y-large .holiday-banner {
+        padding: 18px !important;
+        margin: 20px 0 !important;
+    }
+
+    html.a11y-large .sweaters__card,
+    html.a11y-large .contacts__map-block,
+    html.a11y-large .contacts__block,
+    html.a11y-large .step,
+    html.a11y-large .request-card,
+    html.a11y-large .request-side,
+    html.a11y-large .legal-content {
+        padding: 20px !important;
+    }
+
+    html.a11y-large .finder-bar--in-price {
+        padding: 20px 16px !important;
+    }
+
+    html.a11y-large .finder-bar__label {
+        font-size: 28px !important;
+    }
+
+    html.a11y-large .finder-chip {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+
+    html.a11y-large .price-list {
+        padding: 0 14px !important;
+    }
+
+    html.a11y-large .price-list li {
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+
+    html.a11y-large .price-list li > span:last-child {
+        text-align: left !important;
+    }
+
+    html.a11y-large .accordion__header {
+        padding: 14px 14px !important;
+        font-size: 24px !important;
+    }
+
+    html.a11y-large .cta-after-price {
+        padding: 26px 18px !important;
+    }
+
+    html.a11y-large .cta-after-price__title,
+    html.a11y-large .reviews-bottom-cta__title {
+        font-size: 30px !important;
+    }
+
+    html.a11y-large .cta-after-price__buttons {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    html.a11y-large .cta-btn {
+        width: 100% !important;
+    }
+
+    html.a11y-large .contacts__phone,
+    html.a11y-large .request-side .contacts__phone {
+        font-size: 28px !important;
+    }
+
+    html.a11y-large .contacts__map {
+        display: flex !important;
+        width: 100% !important;
+    }
+
+    html.a11y-large .footer {
+        padding: 38px 0 24px !important;
+    }
+
+    html.a11y-large .footer__legal-btn {
+        flex: 1 1 auto;
+    }
+
+    html.a11y-large .modal {
+        padding: 0 !important;
+    }
+
+    html.a11y-large .modal__content:not(.finder-modal__content) {
+        max-height: 94dvh !important;
+        padding: 24px 18px !important;
+        border-radius: 20px 20px 0 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-bottom: 0 !important;
+    }
+
+    html.a11y-large .modal__title {
+        padding-right: 52px !important;
+        font-size: 32px !important;
+    }
+
+    html.a11y-large .modal__close {
+        top: 12px !important;
+        right: 12px !important;
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+    html.a11y-large .finder-modal__content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 96vh !important;
+        max-height: 96dvh !important;
+        padding: 20px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        border: 0 !important;
+        border-radius: 22px 22px 0 0 !important;
+    }
+
+    /* На телефоне название «Мастер подбора» уже есть в верхней строке.
+       Убираем дублирующий крупный заголовок, чтобы варианты ответа были видны раньше. */
+    html.a11y-large #finderModal #finderModalTitle {
+        display: none !important;
+    }
+
+    html.a11y-large #finderModal .finder-modal__top {
+        margin-bottom: 12px !important;
+    }
+
+    html.a11y-large .finder-modal__disclaimer {
+        font-size: 20px !important;
+    }
+
+    html.a11y-large .finder-question__title {
+        font-size: 30px !important;
+    }
+
+    html.a11y-large .finder-option {
+        padding: 14px !important;
+    }
+
+    html.a11y-large .finder-result__price {
+        font-size: 26px !important;
+    }
+
+    html.a11y-large .reviews-page,
+    html.a11y-large .request-page,
+    html.a11y-large .legal-page {
+        padding: 30px 0 44px !important;
+    }
+
+    html.a11y-large .reviews-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    html.a11y-large .review-stat {
+        display: flex !important;
+        align-items: baseline;
+        gap: 14px;
+    }
+
+    html.a11y-large .review-stat strong {
+        margin-bottom: 0 !important;
+        font-size: 34px !important;
+    }
+
+    html.a11y-large .review-card {
+        padding: 20px 16px !important;
+    }
+
+    html.a11y-large .reviews-bottom-cta {
+        padding: 26px 18px !important;
+    }
+
+    html.a11y-large .request-page__lead br {
+        display: none;
+    }
+
+    html.a11y-large .legal-content h2 {
+        font-size: 29px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    html.a11y-large .logo {
+        font-size: 24px !important;
+    }
+
+    html.a11y-large .logo__sep {
+        margin: 0 2px !important;
+    }
+
+    html.a11y-large h1,
+    html.a11y-large .hero__title {
+        font-size: 33px !important;
+    }
+
+    html.a11y-large .a11y-toggle {
+        padding: 11px 15px;
+        font-size: 22px !important;
+    }
+}
+
+/* ---------- Узкий планшет: 769–1180 px ---------- */
+/* Кнопка уже находится в шапке. На этих ширинах оставляем только знак «Аа»,
+   чтобы строка навигации не выходила за край экрана. */
+@media (min-width: 769px) and (max-width: 1180px) {
+    html.a11y-large .a11y-toggle {
+        width: 56px !important;
+        height: 56px !important;
+        min-height: 56px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    html.a11y-large .a11y-toggle__text {
+        display: none !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+    body.has-a11y-toggle .header__inner {
+        gap: 16px;
+    }
+
+    body.has-a11y-toggle .header__right {
+        gap: 10px;
+    }
+
+    body.has-a11y-toggle .header__phone-text {
+        display: none;
+    }
+
+    body.has-a11y-toggle .nav {
+        gap: 16px;
+    }
+}
+
+/* Самые компактные телефоны: логотип и кнопка меню остаются в одной строке. */
+@media (max-width: 340px) {
+    /* В обычном виде на самых узких телефонах освобождаем место для кнопки
+       крупного шрифта. Телефон остаётся в меню, на главном экране и в контактах. */
+    body.has-a11y-toggle .logo {
+        font-size: 22px !important;
+    }
+
+    body.has-a11y-toggle .header__phone {
+        display: none !important;
+    }
+
+    html.a11y-large .header__inner {
+        gap: 8px !important;
+    }
+
+    html.a11y-large .logo {
+        font-size: 22px !important;
+    }
+
+    html.a11y-large .burger {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}
+
+/* =========================================================
+   КНОПКА С ОЧКАМИ — окончательный вид
+   Обычный вид: контурные очки в круге.
+   Крупный режим: закрашенные очки на тёмной кнопке.
+   ========================================================= */
+.a11y-toggle {
+    width: 46px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0;
+    gap: 0;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: none;
+}
+
+.a11y-toggle:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.a11y-toggle__glasses {
+    display: block;
+    width: 26px;
+    height: auto;
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+.a11y-toggle__lenses {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+}
+
+.a11y-toggle__frame {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.a11y-toggle[aria-pressed="true"] .a11y-toggle__lenses {
+    fill: currentColor;
+}
+
+html.a11y-large .a11y-toggle {
+    width: 56px !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    max-width: none !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    flex: 0 0 auto !important;
+    border: 3px solid #111111 !important;
+    border-radius: 50% !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.a11y-large .a11y-toggle:hover {
+    border-color: #5a1326 !important;
+    background: #5a1326 !important;
+    color: #ffffff !important;
+}
+
+html.a11y-large .a11y-toggle__glasses {
+    width: 30px !important;
+}
+
+html.a11y-large .a11y-toggle__lenses {
+    fill: currentColor !important;
+}
+
+@media (max-width: 768px) {
+    /* В крупном режиме кнопка становится маленькой иконкой и помещается
+       в одну строку шапки вместе с логотипом и меню. */
+    html.a11y-large .header__inner {
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+        justify-content: space-between !important;
+    }
+
+    html.a11y-large .header__right {
+        display: flex !important;
+        align-items: center !important;
+        gap: 2px !important;
+    }
+
+    html.a11y-large .logo {
+        font-size: 23px !important;
+        white-space: nowrap !important;
+    }
+
+    html.a11y-large .burger {
+        order: initial !important;
+        flex: 0 0 auto !important;
+        width: 48px !important;
+        height: 48px !important;
+        margin-left: 0 !important;
+    }
+
+    html.a11y-large .a11y-toggle {
+        order: initial !important;
+        flex: 0 0 auto !important;
+        width: 48px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    html.a11y-large .a11y-toggle__glasses {
+        width: 27px !important;
+    }
+
+    /* Когда меню открыто, остаётся только большая кнопка-крестик в рамке.
+       Бургер больше не превращается во второй крестик. */
+    html.a11y-large .burger.active {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    html.a11y-large #services,
+    html.a11y-large #price,
+    html.a11y-large #contacts,
+    html.a11y-large .sweaters,
+    html.a11y-large .how-to,
+    html.a11y-large .trust-bar,
+    html.a11y-large .footer {
+        scroll-margin-top: 92px !important;
+    }
+}
+
+@media (max-width: 340px) {
+    html.a11y-large .container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    html.a11y-large .logo {
+        font-size: 21px !important;
+    }
+
+    html.a11y-large .a11y-toggle {
+        width: 44px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+    }
+
+    html.a11y-large .a11y-toggle__glasses {
+        width: 25px !important;
+    }
+
+    html.a11y-large .burger {
+        width: 44px !important;
+        height: 44px !important;
+    }
+}
