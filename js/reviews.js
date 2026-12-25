@@ -189,8 +189,6 @@ async function uploadReviewPhoto(file) {
     if (!reviewsContainer) return;
     reviewsContainer.innerHTML = `
         <div class="reviews-empty">
-            <div class="reviews-empty__title">Отзывов пока нет</div>
-            <p>Станьте первым — оставьте отзыв о нашей работе.</p>
         </div>
     `;
 }
@@ -416,18 +414,20 @@ async function uploadReviewPhoto(file) {
 }
 
     function openModal() {
-        if (!reviewModal) return;
-        reviewModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        resetFormState();
-        setTimeout(() => reviewNameInput?.focus(), 100);
-    }
+    if (!reviewModal) return;
+    reviewModal.classList.add('active');
+    reviewModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    resetFormState();
+    setTimeout(() => reviewNameInput?.focus(), 100);
+}
 
     function closeModal() {
-        if (!reviewModal) return;
-        reviewModal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
+    if (!reviewModal) return;
+    reviewModal.classList.remove('active');
+    reviewModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
 
     if (openReviewModalBtn) openReviewModalBtn.addEventListener('click', openModal);
     if (closeReviewBtn) closeReviewBtn.addEventListener('click', closeModal);

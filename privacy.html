@@ -6,6 +6,7 @@
     <title>Политика конфиденциальности | Ателье Оренбург</title>
 
     <meta name="description" content="Политика конфиденциальности сайта Ателье | Оренбург">
+    <link rel="canonical" href="https://atelier-orenburg.ru/privacy.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -268,14 +269,17 @@
         const nav = document.querySelector('.nav');
         const closeMenuBtn = document.getElementById('closeMenuBtn');
         if (burger && nav) {
-            const closeMenu = () => {
+                        const closeMenu = () => {
                 burger.classList.remove('active');
                 nav.classList.remove('active');
+                burger.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
             };
             burger.addEventListener('click', () => {
                 burger.classList.toggle('active');
                 nav.classList.toggle('active');
+                const isOpen = nav.classList.contains('active');
+                burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
                 document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
             });
             if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);

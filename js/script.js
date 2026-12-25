@@ -49,14 +49,17 @@ if (burger && nav) {
     const closeMenu = () => {
         burger.classList.remove('active');
         nav.classList.remove('active');
+        burger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
     };
 
     burger.addEventListener('click', () => {
-        burger.classList.toggle('active');
-        nav.classList.toggle('active');
-        document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
-    });
+    burger.classList.toggle('active');
+    nav.classList.toggle('active');
+    const isOpen = nav.classList.contains('active');
+    burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+});
 
     if (closeMenuBtn) {
         closeMenuBtn.addEventListener('click', closeMenu);
@@ -474,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mapLink.addEventListener('click', (e) => {
         if (isMobile) {
             e.preventDefault();
-            // На мобильном переходим по geo: — система покажет выбор карт
+            // На мобильном открываем Яндекс.Карты в браузере
             window.location.href = geoUrl;
 
             // Если через 1.5 секунды ничего не произошло (нет карт), 

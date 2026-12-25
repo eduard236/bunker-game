@@ -382,7 +382,7 @@ async function renderReviewsAdmin() {
                                    onchange="toggleReviewVerified('${rev.id}', this.checked)">
                             Проверенный
                         </label>
-                        <button class="admin-icon-btn admin-icon-btn--delete" onclick="deleteReview('${rev.id}', ${rev.photo_url ? `'${escapeAdminHTML(rev.photo_url)}'` : 'null'})">
+                        <button class="admin-icon-btn admin-icon-btn--delete" data-review-id="${rev.id}" data-photo-url="${rev.photo_url ? escapeAdminHTML(rev.photo_url) : ''}">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <polyline points="3 6 5 6 21 6"/>
                                 <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
@@ -1015,3 +1015,12 @@ window.deleteRequest = async (id) => {
     await renderRequestsAdmin();
     await updateRequestsBadge();
 };
+
+// Делегирование клика по кнопке удаления отзыва
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-review-id]');
+    if (!btn) return;
+    const id = btn.dataset.reviewId;
+    const photoUrl = btn.dataset.photoUrl || null;
+    deleteReview(id, photoUrl);
+});

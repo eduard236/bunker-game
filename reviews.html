@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Отзывы | Ателье Оренбург</title>
     <meta name="description" content="Отзывы клиентов ателье в Оренбурге. Реальные оценки, фото работ, ответы мастера.">
+    <meta property="og:title" content="Отзывы | Ателье Оренбург">
+<meta property="og:description" content="Реальные отзывы клиентов ателье в Оренбурге.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atelier-orenburg.ru/reviews.html">
+<meta property="og:image" content="https://atelier-orenburg.ru/assets/images/sweater-1.jpg">
+<link rel="canonical" href="https://atelier-orenburg.ru/reviews.html">
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +29,7 @@
                 <a href="index.html#services" class="nav__link">Услуги</a>
                 <a href="index.html#price" class="nav__link">Прайс</a>
                 <a href="reviews.html" class="nav__link active">Отзывы</a>
-                <a href="index.html" class="nav__link">Вопросы</a>
+                <button class="nav__link nav__link--button" id="openFaqBtn" type="button">Вопросы</button>
                 <a href="index.html#contacts" class="nav__link">Контакты</a>
             </nav>
             <div class="header__right">
@@ -101,14 +108,108 @@
         </div>
     </main>
 
+    <!-- МОДАЛКА FAQ -->
+<div class="modal" id="faqModal" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
+    <div class="modal__overlay" id="faqModalOverlay"></div>
+    <div class="modal__content">
+        <button class="modal__close" id="closeFaqBtn" aria-label="Закрыть окно">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <h2 class="modal__title" id="faqModalTitle">Частые вопросы</h2>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Сколько времени занимает ремонт или пошив?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Простой ремонт (подшить брюки, заменить молнию) — <strong>1–3 дня</strong>. Сложный пошив на заказ — <strong>от 5 до 14 дней</strong>, в зависимости от ткани и сложности. Точный срок называем после осмотра вещи.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Можно ли принести свою ткань?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Да, конечно! Работаем как с вашей тканью, так и с нашей. Если ткани не хватит — подскажем, где докупить, и поможем подобрать по цвету и фактуре.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Нужно ли записываться заранее?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Запись не обязательна — можно прийти в рабочее время без звонка. Но если у вас сложный заказ или вы хотите обсудить пошив заранее — лучше позвонить или написать, чтобы мастер был свободен.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Чистите ли вы синтетические подушки?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Нет, мы работаем <strong>только с пуховыми и перьевыми подушками</strong>. Синтетические наполнители не поддаются нашей технологии реставрации — приносим извинения.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Даёте ли гарантию на работу?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Да. Если в течение <strong>14 дней</strong> после получения вещи вы обнаружите дефект по нашей вине (распустился шов, отошла подкладка) — исправим бесплатно.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Можно ли заказать пошив по фото из интернета?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Да, присылайте фото — мы оценим сложность, подберём ткань и назовём цену. Чем больше деталей на фото, тем точнее будет результат.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Что делать, если после пошива вещь не подошла?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer">Приходите — примерка и корректировка <strong>входят в стоимость</strong>. Мы не успокоимся, пока вещь не сядет идеально.</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion__header" aria-expanded="false">
+                <span>Работаете ли вы в выходные?</span>
+                <span class="accordion__icon">+</span>
+            </button>
+            <div class="accordion__content">
+                <p class="faq__answer"><strong>Воскресенье — выходной.</strong> В субботу работаем с 11:00 до 17:00 как и в будние дни. Если вам удобно только в воскресенье — напишите, иногда можем договориться об индивидуальном времени.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
     <!-- МОДАЛЬНОЕ ОКНО: ОСТАВИТЬ ОТЗЫВ -->
-    <div class="modal" id="reviewModal" aria-hidden="true">
+    <div class="modal" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle" aria-hidden="true">
         <div class="modal__overlay" id="reviewModalOverlay"></div>
         <div class="modal__content">
             <button class="modal__close" id="closeReviewBtn" aria-label="Закрыть">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
-            <h2 class="modal__title">Оставить отзыв</h2>
+            <h2 class="modal__title" id="reviewModalTitle">Оставить отзыв</h2>
             <form id="reviewForm">
                 <div class="admin-form-group">
                     <label class="review-label" for="reviewName">Ваше имя</label>
@@ -153,7 +254,7 @@
                     </label>
                 </div>
 
-                <div class="admin-error" id="reviewError"></div>
+                <div class="admin-error" id="reviewError" role="alert"></div>
                 <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 16px;">Отправить отзыв</button>
             </form>
         </div>
@@ -189,6 +290,46 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/data.js"></script>
     <script src="js/script.js"></script>
+        <script>
+        // FAQ-модалка на странице отзывов
+        const faqModal = document.getElementById('faqModal');
+        const openFaqBtn = document.getElementById('openFaqBtn');
+        const closeFaqBtn = document.getElementById('closeFaqBtn');
+        const faqModalOverlay = document.getElementById('faqModalOverlay');
+
+        function openFaqModal() {
+            if (faqModal) {
+                faqModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeFaqModal() {
+            if (faqModal) {
+                faqModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        if (openFaqBtn) openFaqBtn.addEventListener('click', openFaqModal);
+        if (closeFaqBtn) closeFaqBtn.addEventListener('click', closeFaqModal);
+        if (faqModalOverlay) faqModalOverlay.addEventListener('click', closeFaqModal);
+
+        document.querySelectorAll('.accordion__header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                if (!content) return;
+                const isActive = content.classList.toggle('active');
+                header.setAttribute('aria-expanded', isActive);
+                const icon = header.querySelector('.accordion__icon');
+                if (icon) icon.textContent = isActive ? '−' : '+';
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && faqModal && faqModal.classList.contains('active')) {
+                closeFaqModal();
+            }
+        });
+    </script>
     <script src="js/reviews.js"></script>
 </body>
 </html>

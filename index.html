@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="google-site-verification" content="_9aN_EiIHrL9AvfoEtCr1-OH3l4x97_MKE8pA-OabUI" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ателье | Оренбург — пошив и ремонт одежды</title>
 
@@ -14,7 +13,10 @@
     <meta property="og:title" content="Ателье | Оренбург — пошив и ремонт одежды">
     <meta property="og:description" content="Чиним одежду быстрее, чем ты скажешь «Опа, порвалось!»">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="ru_RU">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://atelier-orenburg.ru/">
+<meta property="og:image" content="https://atelier-orenburg.ru/assets/images/sweater-1.jpg">
+<link rel="canonical" href="https://atelier-orenburg.ru/">
 
     <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,21 +29,33 @@
 
     <!-- Schema.org разметка для поисковиков -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Ателье | Оренбург",
-        "description": "Пошив и ремонт одежды, реставрация подушек, замена молний",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "ул. Братьев Башиловых, 9",
-            "addressLocality": "Оренбург",
-            "addressCountry": "RU"
-        },
-        "telephone": "8-922-621-45-35",
-        "openingHours": "Mo-Sa 11:00-17:00"
-    }
-    </script>
+{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Ателье | Оренбург",
+    "description": "Пошив и ремонт одежды, реставрация подушек, замена молний",
+    "url": "https://atelier-orenburg.ru/",
+    "image": "https://atelier-orenburg.ru/assets/images/sweater-1.jpg",
+    "priceRange": "от 15 ₽",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Братьев Башиловых, 9",
+        "addressLocality": "Оренбург",
+        "addressCountry": "RU"
+    },
+    "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.807570,
+        "longitude": 55.080543
+    },
+    "telephone": "8-922-621-45-35",
+    "openingHours": "Mo-Sa 11:00-17:00",
+    "sameAs": [
+        "https://vk.ru/hsiye",
+        "https://max.ru/u/f9LHodD0cOJqVEyPuXk_Nz_fNTE24ton5Qwi4z__mgrRxpgrj1htF1a34sU"
+    ]
+}
+</script>
 </head>
 <body>
 
@@ -50,7 +64,7 @@
         <div class="container header__inner">
             <a href="#" class="logo">Ателье<span class="logo__sep" aria-hidden="true">·</span>Оренбург</a>
 
-            <nav class="nav">
+            <nav class="nav" aria-label="Основная навигация">
                             <button class="nav__close" id="closeMenuBtn" aria-label="Закрыть меню">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -72,7 +86,7 @@
                     <span class="header__phone-text">8-922-621-45-35</span>
                 </a>
 
-                <button class="burger" aria-label="Открыть меню">
+                <button class="burger" aria-label="Открыть меню" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -160,7 +174,7 @@
                         </svg>
                     </div>
                     <h3 class="service-card__title">Реставрация подушек</h3>
-                    <p class="service-card__text">Чистим только пуховые. Кварцевание, отбивка, добавление пуха.</p>
+                    <p class="service-card__text">Чистим только пуховые и перьевые. Кварцевание, отбивка, добавление пуха.</p>
                 </div>
                 <div class="service-card">
                     <div class="service-card__icon" aria-hidden="true">
@@ -276,8 +290,8 @@
 
             <!-- Левая колонка: галерея фото -->
             <div class="sweaters__gallery">
-                <img src="assets/images/sweater-1.jpg" alt="Свитер крупной вязки с воротником-стойкой" loading="lazy" class="sweaters__photo">
-                <img src="assets/images/sweater-2.jpg" alt="Одинаковые свитера для взрослого и подростка" loading="lazy" class="sweaters__photo">
+                <img src="assets/images/sweater-1.jpg" alt="Свитер крупной вязки с воротником-стойкой" loading="lazy" class="sweaters__photo" tabindex="0" role="button">
+                <img src="assets/images/sweater-2.jpg" alt="Одинаковые свитера для взрослого и подростка" loading="lazy" class="sweaters__photo" tabindex="0" role="button">
             </div>
 
             <!-- Правая колонка: текст и кнопка -->

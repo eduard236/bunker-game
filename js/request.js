@@ -106,7 +106,9 @@
     function updateLead() {
         if (!leadEl) return;
         const now = getOrenburgNow();
-        const offline = now.hour < CALL_START_HOUR || now.hour >= CALL_END_HOUR;
+        const offline = now.hour < CALL_START_HOUR ||
+    now.hour > CALL_END_HOUR ||
+    (now.hour === CALL_END_HOUR && now.minute > 0);
 
         if (offline) {
             leadEl.innerHTML =
