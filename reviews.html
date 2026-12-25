@@ -287,49 +287,10 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- СКРИПТЫ -->
+    <script src="js/site-activity.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/data.js"></script>
     <script src="js/script.js"></script>
-        <script>
-        // FAQ-модалка на странице отзывов
-        const faqModal = document.getElementById('faqModal');
-        const openFaqBtn = document.getElementById('openFaqBtn');
-        const closeFaqBtn = document.getElementById('closeFaqBtn');
-        const faqModalOverlay = document.getElementById('faqModalOverlay');
-
-        function openFaqModal() {
-            if (faqModal) {
-                faqModal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-        }
-        function closeFaqModal() {
-            if (faqModal) {
-                faqModal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        }
-        if (openFaqBtn) openFaqBtn.addEventListener('click', openFaqModal);
-        if (closeFaqBtn) closeFaqBtn.addEventListener('click', closeFaqModal);
-        if (faqModalOverlay) faqModalOverlay.addEventListener('click', closeFaqModal);
-
-        document.querySelectorAll('.accordion__header').forEach(header => {
-            header.addEventListener('click', () => {
-                const content = header.nextElementSibling;
-                if (!content) return;
-                const isActive = content.classList.toggle('active');
-                header.setAttribute('aria-expanded', isActive);
-                const icon = header.querySelector('.accordion__icon');
-                if (icon) icon.textContent = isActive ? '−' : '+';
-            });
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && faqModal && faqModal.classList.contains('active')) {
-                closeFaqModal();
-            }
-        });
-    </script>
     <script src="js/reviews.js"></script>
 </body>
 </html>

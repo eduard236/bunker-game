@@ -26,6 +26,7 @@
     <!-- Стили -->
      <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/finder.css">
 
     <!-- Schema.org разметка для поисковиков -->
     <script type="application/ld+json">
@@ -377,6 +378,45 @@
     <section class="price" id="price">
         <div class="container">
             <h2 class="section-title">Прайс-лист</h2>
+
+            <!-- ===== УМНЫЙ ПОИСК (МАСТЕР ПОДБОРА) ===== -->
+            <div class="finder-bar finder-bar--in-price" aria-label="Умный поиск по услугам">
+                <div class="finder-bar__inner">
+                    <div class="finder-bar__label">Не знаете, как называется услуга? Найдём вместе</div>
+                    <div class="finder-bar__sub" id="finderBarHelp">Опишите своими словами — мастер подбора задаст пару вопросов и покажет подходящие цены из прайса.</div>
+                    <form class="finder-bar__form" id="finderStartForm" role="search" autocomplete="off">
+                        <input
+                            type="search"
+                            id="finderQueryInput"
+                            class="finder-bar__input"
+                            placeholder="Например: зашить дырку…"
+                            maxlength="120"
+                            inputmode="search"
+                            enterkeyhint="search"
+                            aria-label="Что нужно сделать? Опишите задачу своими словами"
+                            aria-describedby="finderBarHelp"
+                        >
+                        <button type="submit" class="finder-bar__submit">
+                            <svg class="finder-bar__submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                            </svg>
+                            <span>Найти</span>
+                        </button>
+                    </form>
+                    <div class="finder-bar__chips-block">
+                        <div class="finder-bar__chips-label">Популярные запросы</div>
+                        <div class="finder-bar__chips" aria-label="Популярные запросы">
+                            <button type="button" class="finder-chip" data-query="укоротить брюки">Укоротить брюки</button>
+                            <button type="button" class="finder-chip" data-query="заменить молнию на куртке">Заменить молнию</button>
+                            <button type="button" class="finder-chip" data-query="зашить дырку на кофте">Дырка на кофте</button>
+                            <button type="button" class="finder-chip" data-query="реставрация подушек">Подушки</button>
+                            <button type="button" class="finder-chip" data-query="подшить шторы">Шторы</button>
+                            <button type="button" class="finder-chip" data-query="ушить джинсы">Джинсы</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
             
             <!-- Сюда скрипт будет автоматически вставлять аккордеоны из базы данных -->
             <div id="dynamic-price-container">
@@ -415,7 +455,7 @@
                 </div>
             </div>
 
-            <p class="price-disclaimer">Точная цена — после осмотра изделия. Зависит от ткани, кроя и сложности работы.</p>
+            <p class="price-disclaimer">Точная цена — после осмотра изделия. Зависит от ткани, кроя и сложности.</p>
         </div>
     </section>
 
@@ -566,6 +606,29 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             </svg>
         </button>
+    </div>
+
+        <!-- МОДАЛЬНОЕ ОКНО: МАСТЕР ПОДБОРА (УМНЫЙ ПОИСК) -->
+    <div class="modal" id="finderModal" role="dialog" aria-modal="true" aria-labelledby="finderModalTitle" aria-hidden="true">
+        <div class="modal__overlay" id="finderModalOverlay"></div>
+        <div class="modal__content finder-modal__content">
+            <button class="modal__close" id="closeFinderBtn" aria-label="Закрыть окно">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+
+            <div class="finder-modal__top">
+                <button type="button" class="finder-modal__back" id="finderBackBtn" hidden>← Назад</button>
+                <span class="finder-modal__step-info" id="finderStepInfo">Шаг 1</span>
+            </div>
+
+            <h2 class="modal__title" id="finderModalTitle">Мастер подбора</h2>
+            <div class="finder-modal__query" id="finderQueryInfo" hidden></div>
+            <div class="finder-modal__body" id="finderBody" aria-live="polite"></div>
+            <p class="finder-modal__disclaimer" role="note">Точная цена — после осмотра изделия. Зависит от ткани, кроя и сложности.</p>
+        </div>
     </div>
 
     <!-- МОДАЛЬНОЕ ОКНО FAQ -->
@@ -720,8 +783,11 @@
     <img src="" alt="" class="lightbox__img" id="lightboxImg">
 </div>
 
+    <script src="js/site-activity.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/data.js"></script>
     <script src="js/script.js" defer></script>
+    <script src="js/finder-engine.js" defer></script>
+    <script src="js/finder.js" defer></script>
 </body>
 </html>

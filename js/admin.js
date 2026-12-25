@@ -4,11 +4,27 @@ const SUPABASE_ANON_KEY = 'sb_publishable_LgXF6S5wYEJ-3pV2x6MdOw_HC04URfu';
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ===== ПРОВЕРКА: ПУСКАТЬ ЛИ В АДМИНКУ? =====
+function setAdminAnalyticsExclusion(enabled) {
+    try {
+        if (enabled) localStorage.setItem('site_admin', 'true');
+        else localStorage.removeItem('site_admin');
+    } catch (e) {}
+    try {
+        document.cookie = 'site_admin=' + (enabled ? 'true' : '') + '; Max-Age=' + (enabled ? 365 * 24 * 60 * 60 : 0) +
+            '; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+    } catch (e) {}
+}
+
 async function checkAdminAuth() {
     const { data: { session } } = await _supabase.auth.getSession();
     if (!session) {
+        setAdminAnalyticsExclusion(false);
         window.location.href = 'index.html';
+        return;
     }
+    // Пока сотрудник работает в админке в этом браузере, его собственные
+    // просмотры публичных страниц не попадают в статистику.
+    setAdminAnalyticsExclusion(true);
 }
 checkAdminAuth();
 
@@ -303,12 +319,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const periodBtns = document.querySelectorAll('.period-btn');
     periodBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            periodBtns.forEach(b => b.classList.remove('active'));
+            periodBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             currentPeriod = parseInt(btn.dataset.period);
             renderStatsAdmin();
         });
     });
+    const refreshStatsBtn = document.getElementById('refreshStatsBtn');
+    if (refreshStatsBtn) {
+        refreshStatsBtn.addEventListener('click', () => renderStatsAdmin(true));
+    }
 });
 
 // ===== ПРАВИЛЬНЫЙ ВЫХОД ИЗ СИСТЕМЫ =====
@@ -319,6 +343,7 @@ logoutBtns.forEach(btn => {
     btn.addEventListener('click', async (e) => {
         e.preventDefault();
         await _supabase.auth.signOut();
+        setAdminAnalyticsExclusion(false);
         window.location.href = 'index.html';
     });
 });
@@ -457,13 +482,82 @@ window.toggleReviewVerified = async (id, checked) => {
     if (error) alert('Ошибка сохранения: ' + error.message);
 };
 
-// ===== СТАТИСТИКА ПОСЕЩЕНИЙ (ТОЧНАЯ: СЕССИИ + ПРОСМОТРЫ) =====
+// ===== СТАТИСТИКА ПОСЕЩЕНИЙ =====
+// Расчёты находятся в js/admin-stats.js и проверяются отдельно.
+// Здесь — только загрузка данных из Supabase и оформление отчёта.
 let visitsChart = null;
 let currentPeriod = 7;
+let statsCache = null;
+let statsCacheAt = 0;
+let statsInFlight = null;
+const STATS_CACHE_MS = 30 * 1000;
+const STATS_LOOKBACK_DAYS = 370;
 
-function isSessionStart(v) {
-    // Старые записи без поля (null/undefined) считаем стартом сессии
-    return v.is_session_start !== false;
+const STAT_PAGE_NAMES = {
+    'index': 'Главная',
+    'reviews': 'Отзывы',
+    'privacy': 'Политика',
+    'request': 'Заявка на звонок',
+    'other': 'Другая страница'
+};
+
+function formatNumber(value) {
+    return Number(value || 0).toLocaleString('ru-RU');
+}
+
+function pluralRu(n, one, few, many) {
+    const n10 = n % 10;
+    const n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+    return many;
+}
+
+function formatStatsDate(date, withYear) {
+    const options = { day: 'numeric', month: 'long' };
+    if (withYear) options.year = 'numeric';
+    return date.toLocaleDateString('ru-RU', options).replace(' г.', '');
+}
+
+function statsPeriodTitle(days) {
+    if (days === 7) return 'последние 7 дней';
+    if (days === 30) return 'последние 30 дней';
+    return 'последние 90 дней';
+}
+
+function setStatsStatus(text, kind) {
+    const el = document.getElementById('statsStatus');
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'stats-status' + (kind ? ' stats-status--' + kind : '');
+    el.hidden = !text;
+}
+
+function setStatText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+}
+
+function renderTrend(elementId, current, previous, comparison) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    if (!previous && !current) {
+        el.innerHTML = '<span class="stat-card__trend--neutral">— без изменений</span>';
+        return;
+    }
+    if (!previous) {
+        el.innerHTML = '<span class="stat-card__trend--neutral">нет данных для сравнения</span>';
+        return;
+    }
+    const change = ((current - previous) / previous) * 100;
+    const rounded = Math.round(Math.abs(change));
+    if (rounded === 0) {
+        el.innerHTML = '<span class="stat-card__trend--neutral">≈ без изменений ' + comparison + '</span>';
+    } else if (change > 0) {
+        el.innerHTML = '<span class="stat-card__trend--up">↑ ' + rounded + '% ' + comparison + '</span>';
+    } else {
+        el.innerHTML = '<span class="stat-card__trend--down">↓ ' + rounded + '% ' + comparison + '</span>';
+    }
 }
 
 async function fetchAllVisitsSince(sinceISO) {
@@ -486,222 +580,195 @@ async function fetchAllVisitsSince(sinceISO) {
         if (data.length < PAGE_SIZE) break;
         from += PAGE_SIZE;
     }
-
     return allVisits;
 }
 
-async function renderStatsAdmin() {
-    try {
-        // Берём данные за последние 95 дней (хватает для 90-дневного графика и сравнений)
-        const sinceDate = new Date(Date.now() - 95 * 24 * 60 * 60 * 1000);
-        const allVisits = await fetchAllVisitsSince(sinceDate.toISOString());
+async function renderStatsAdmin(force) {
+    const refreshBtn = document.getElementById('refreshStatsBtn');
 
-        if (!allVisits || allVisits.length === 0) {
-            showEmptyStats();
-            return;
-        }
-
-        // Сессии — только строки, где is_session_start !== false
-        const sessionVisits = allVisits.filter(isSessionStart);
-
-        const now = new Date();
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-        const yesterdayStart = new Date(todayStart);
-        yesterdayStart.setDate(yesterdayStart.getDate() - 1);
-
-        // 7 дней включая сегодня: дни 0..-6
-        const weekStart = new Date(todayStart);
-        weekStart.setDate(weekStart.getDate() - 6);
-
-        // Предыдущие 7 дней: дни -7..-13
-        const prevWeekStart = new Date(todayStart);
-        prevWeekStart.setDate(prevWeekStart.getDate() - 13);
-
-        // 30 дней включая сегодня: дни 0..-29
-        const monthStart = new Date(todayStart);
-        monthStart.setDate(monthStart.getDate() - 29);
-
-        // Предыдущие 30 дней: дни -30..-59
-        const prevMonthStart = new Date(todayStart);
-        prevMonthStart.setDate(prevMonthStart.getDate() - 59);
-
-        let today = 0, yesterday = 0, week = 0, month = 0, prevWeek = 0, prevMonth = 0;
-
-        sessionVisits.forEach(v => {
-            const d = new Date(v.visited_at);
-
-            if (d >= todayStart) today++;
-            if (d >= yesterdayStart && d < todayStart) yesterday++;
-            if (d >= weekStart) week++;
-            if (d >= monthStart) month++;
-            if (d >= prevWeekStart && d < weekStart) prevWeek++;
-            if (d >= prevMonthStart && d < monthStart) prevMonth++;
-        });
-
-        // Уникальные посетители за 30 дней
-        const uniqueVisitorsMonth = new Set();
-        const newVisitorsMonth = new Set();
-        const returningVisitorsMonth = new Set();
-
-        allVisits.forEach(v => {
-            const d = new Date(v.visited_at);
-            if (!v.visitor_id || d < monthStart) return;
-
-            uniqueVisitorsMonth.add(v.visitor_id);
-            if (v.is_new) {
-                newVisitorsMonth.add(v.visitor_id);
-            } else {
-                returningVisitorsMonth.add(v.visitor_id);
-            }
-        });
-
-        // Карточки (считают сессии)
-        updateStatCard('statToday', today, yesterday, 'дн');
-        updateStatCard('statWeek', week, prevWeek, 'нед');
-        updateStatCard('statMonth', month, prevMonth, 'мес');
-
-        const avgDay = month > 0 ? (month / 30).toFixed(1) : '0';
-        const avgEl = document.getElementById('statAvgDay');
-        if (avgEl) avgEl.textContent = avgDay;
-
-        // Новые и вернувшиеся (уникальные посетители за 30 дней)
-        const newCount = newVisitorsMonth.size;
-        const returningCount = [...returningVisitorsMonth]
-            .filter(id => !newVisitorsMonth.has(id)).length;
-
-        const newEl = document.getElementById('statNew');
-        const retEl = document.getElementById('statReturning');
-        if (newEl) newEl.textContent = newCount;
-        if (retEl) retEl.textContent = returningCount;
-
-        // График и блоки
-        renderVisitsChart(sessionVisits, currentPeriod); // график — по сессиям
-        renderTopPages(allVisits);                       // топ страниц — по всем просмотрам
-        renderTrafficSources(sessionVisits);             // источники — по стартам сессий
-        renderWeekdaysChart(sessionVisits);              // дни недели — по сессиям
-
-    } catch (err) {
-        console.error('Ошибка статистики:', err);
-    }
-}
-
-function updateStatCard(elementId, current, previous, periodLabel) {
-    const valueEl = document.getElementById(elementId);
-    const trendEl = document.getElementById('trend' + elementId.replace('stat', ''));
-
-    if (!valueEl) return;
-    valueEl.textContent = current;
-
-    if (!trendEl || previous === 0) {
-        if (trendEl) trendEl.innerHTML = '<span class="stat-card__trend--neutral">—</span>';
+    // Переключатель периода пересчитывает уже загруженные данные без лишнего запроса.
+    if (!force && statsCache && (Date.now() - statsCacheAt) < STATS_CACHE_MS) {
+        renderStatsReport(AdminStats.buildReport(statsCache, new Date(), currentPeriod));
         return;
     }
 
-    const change = ((current - previous) / previous) * 100;
-    const isUp = change > 0;
-    const isDown = change < 0;
-    const changePercent = Math.abs(change).toFixed(0);
+    if (statsInFlight) {
+        try { await statsInFlight; } catch (e) {}
+        if (statsCache) renderStatsReport(AdminStats.buildReport(statsCache, new Date(), currentPeriod));
+        return;
+    }
 
-    if (isUp) {
-        trendEl.innerHTML = `<span class="stat-card__trend--up">↑ ${changePercent}% за ${periodLabel}</span>`;
-    } else if (isDown) {
-        trendEl.innerHTML = `<span class="stat-card__trend--down">↓ ${changePercent}% за ${periodLabel}</span>`;
-    } else {
-        trendEl.innerHTML = '<span class="stat-card__trend--neutral">— без изменений</span>';
+    if (refreshBtn) refreshBtn.disabled = true;
+    setStatsStatus('Загружаю статистику…', 'loading');
+
+    statsInFlight = (async () => {
+        // Глубина истории нужна, чтобы отличить нового посетителя от вернувшегося
+        // и корректно построить сравнения с прошлыми периодами.
+        const sinceDate = new Date(Date.now() - STATS_LOOKBACK_DAYS * 24 * 60 * 60 * 1000);
+        const allVisits = await fetchAllVisitsSince(sinceDate.toISOString());
+        return Array.isArray(allVisits) ? allVisits : [];
+    })();
+
+    try {
+        statsCache = await statsInFlight;
+        statsCacheAt = Date.now();
+        renderStatsReport(AdminStats.buildReport(statsCache, new Date(), currentPeriod));
+        setStatsStatus('', '');
+    } catch (err) {
+        console.error('Ошибка статистики:', err);
+        setStatsStatus('Не удалось загрузить статистику. Проверьте интернет и попробуйте ещё раз.', 'error');
+        ['topPagesList', 'trafficSourcesList', 'weekdaysChart'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = '<p class="stats-placeholder">Данные временно недоступны</p>';
+        });
+    } finally {
+        statsInFlight = null;
+        if (refreshBtn) refreshBtn.disabled = false;
     }
 }
 
-function showEmptyStats() {
-    const setText = (id, text) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
-    };
-    setText('statToday', '0');
-    setText('statWeek', '0');
-    setText('statMonth', '0');
-    setText('statAvgDay', '0');
-    setText('statNew', '0');
-    setText('statReturning', '0');
+function renderStatsReport(report) {
+    const c = report.cards;
 
-    ['trendToday', 'trendWeek', 'trendMonth'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = '';
-    });
+    setStatText('statToday', formatNumber(c.today));
+    setStatText('statWeek', formatNumber(c.week));
+    setStatText('statMonth', formatNumber(c.month));
+    setStatText('statAvgDay', Number(c.avgPerDay).toLocaleString('ru-RU', { maximumFractionDigits: 1 }));
+    setStatText('statNew', formatNumber(c.newVisitors));
+    setStatText('statReturning', formatNumber(c.returningVisitors));
 
-    ['topPagesList', 'trafficSourcesList', 'weekdaysChart'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = '<p style="color: var(--text-soft); text-align: center;">Данных пока нет</p>';
-    });
-}
+    renderTrend('trendToday', c.today, c.yesterdayLikeForLike, 'ко вчерашнему дню');
+    renderTrend('trendWeek', c.week, c.prevWeekLikeForLike, 'к прошлой неделе');
+    renderTrend('trendMonth', c.month, c.prevMonthLikeForLike, 'к прошлому периоду');
 
-function getLocalDateKey(date) {
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
-}
-
-function renderVisitsChart(sessionVisits, days = 30) {
-    const daysData = {};
-    const now = new Date();
-
-    for (let i = days - 1; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        d.setDate(d.getDate() - i);
-        daysData[getLocalDateKey(d)] = 0;
+    const start = report.periodStart;
+    const end = report.now;
+    const periodLabel = document.getElementById('statsPeriodCaption');
+    if (periodLabel) {
+        periodLabel.textContent = 'Показаны ' + statsPeriodTitle(report.period) + ': ' +
+            formatStatsDate(start, false) + ' — ' + formatStatsDate(end, true);
     }
 
-    sessionVisits.forEach(v => {
-        const key = getLocalDateKey(new Date(v.visited_at));
-        if (key in daysData) {
-            daysData[key]++;
-        }
-    });
+    const periodSummary = document.getElementById('visitsPeriodSummary');
+    if (periodSummary) {
+        const v = report.periodTotals.visits;
+        const w = report.periodTotals.views;
+        periodSummary.innerHTML =
+            '<span><strong>' + formatNumber(v) + '</strong> ' + pluralRu(v, 'визит', 'визита', 'визитов') + '</span>' +
+            '<span><strong>' + formatNumber(w) + '</strong> ' + pluralRu(w, 'просмотр', 'просмотра', 'просмотров') + '</span>';
+    }
 
-    const labels = Object.keys(daysData).map(key => {
-        const [y, m, d] = key.split('-').map(Number);
-        return new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
-    });
-    const values = Object.values(daysData);
+    const updated = document.getElementById('statsUpdated');
+    if (updated) updated.textContent = 'Обновлено в ' + report.now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
+    renderVisitsChart(report);
+    renderTopPages(report);
+    renderTrafficSources(report);
+    renderWeekdaysChart(report);
+    renderStatsQuality(report);
+
+    // Период мог быть переключён во время загрузки — синхронизируем кнопки.
+    document.querySelectorAll('.period-btn').forEach(btn => {
+        const active = Number(btn.dataset.period) === report.period;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
+
+function renderVisitsChart(report) {
+    const wrap = document.querySelector('.visits-chart-wrap');
+    if (!wrap) return;
+    if (visitsChart) { visitsChart.destroy(); visitsChart = null; }
+
+    // Новый canvas на каждый перерисов: так не остаётся старого графика.
+    wrap.innerHTML = '<canvas id="visitsChart" role="img" aria-label="График визитов и просмотров по дням"></canvas>';
     const ctx = document.getElementById('visitsChart');
     if (!ctx) return;
 
-    if (visitsChart) {
-        visitsChart.destroy();
+    if (typeof Chart === 'undefined') {
+        wrap.innerHTML = '<p class="stats-placeholder">График недоступен: библиотека не загрузилась. Цифры и списки ниже продолжают работать.</p>';
+        return;
     }
+
+    const labels = report.daily.map(day => {
+        const d = day.date;
+        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+    });
+    const visitsData = report.daily.map(day => day.visits);
+    const viewsData = report.daily.map(day => day.views);
+    const isMobile = window.matchMedia('(max-width: 600px)').matches;
+    let ticksLimit = report.period === 7 ? 7 : (isMobile ? 6 : 12);
+    if (report.period === 90 && !isMobile) ticksLimit = 10;
+    const pointRadius = report.period === 7 ? 3 : (report.period === 30 ? 2 : 0);
 
     visitsChart = new Chart(ctx, {
         type: 'line',
         data: {
-            labels: labels,
-            datasets: [{
-                label: 'Посещения',
-                data: values,
-                borderColor: '#6B2F3C',
-                backgroundColor: 'rgba(107, 47, 60, 0.1)',
-                borderWidth: 2,
-                fill: true,
-                tension: 0.3,
-                pointBackgroundColor: '#6B2F3C',
-                pointRadius: 3,
-                pointHoverRadius: 6
-            }]
+            labels,
+            datasets: [
+                {
+                    label: 'Визиты',
+                    data: visitsData,
+                    borderColor: '#6B2F3C',
+                    backgroundColor: 'rgba(107, 47, 60, 0.10)',
+                    borderWidth: 2.5,
+                    fill: true,
+                    tension: 0.32,
+                    pointBackgroundColor: '#6B2F3C',
+                    pointBorderColor: '#FFFFFF',
+                    pointBorderWidth: 1.5,
+                    pointRadius,
+                    pointHoverRadius: 5
+                },
+                {
+                    label: 'Просмотры страниц',
+                    data: viewsData,
+                    borderColor: '#A57E4F',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    borderDash: [5, 4],
+                    fill: false,
+                    tension: 0.32,
+                    pointBackgroundColor: '#A57E4F',
+                    pointBorderColor: '#FFFFFF',
+                    pointBorderWidth: 1.5,
+                    pointRadius: report.period === 90 ? 0 : 2,
+                    pointHoverRadius: 5
+                }
+            ]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
             plugins: {
-                legend: { display: false },
+                legend: {
+                    display: true,
+                    position: 'bottom',
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        boxWidth: 8,
+                        boxHeight: 8,
+                        padding: 16,
+                        color: '#4A4642',
+                        font: { family: "'Manrope', sans-serif", size: isMobile ? 11 : 12, weight: '600' }
+                    }
+                },
                 tooltip: {
                     backgroundColor: '#1F2428',
                     titleColor: '#F7F3EC',
                     bodyColor: '#F7F3EC',
                     padding: 12,
                     cornerRadius: 8,
+                    titleFont: { family: "'Manrope', sans-serif", size: 12 },
+                    bodyFont: { family: "'Manrope', sans-serif", size: 12 },
                     callbacks: {
-                        label: (ctx) => `Сессий: ${ctx.parsed.y}`
+                        title: items => {
+                            const day = report.daily[items[0].dataIndex];
+                            return day ? day.date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+                        },
+                        label: ctx => ctx.dataset.label + ': ' + formatNumber(ctx.parsed.y)
                     }
                 }
             },
@@ -709,176 +776,104 @@ function renderVisitsChart(sessionVisits, days = 30) {
                 y: {
                     beginAtZero: true,
                     ticks: {
-                        stepSize: 1,
+                        precision: 0,
                         color: '#5B5F63',
-                        precision: 0
+                        font: { family: "'Manrope', sans-serif", size: 11 }
                     },
-                    grid: { color: 'rgba(0,0,0,0.05)' }
+                    grid: { color: 'rgba(0,0,0,0.06)' },
+                    border: { display: false }
                 },
                 x: {
                     ticks: {
                         color: '#5B5F63',
-                        maxRotation: 45,
-                        minRotation: 0
+                        maxRotation: 0,
+                        autoSkip: true,
+                        maxTicksLimit: ticksLimit,
+                        font: { family: "'Manrope', sans-serif", size: 11 }
                     },
-                    grid: { display: false }
+                    grid: { display: false },
+                    border: { display: false }
                 }
             }
         }
     });
 }
 
-function renderTopPages(allVisits) {
+function renderTopPages(report) {
     const container = document.getElementById('topPagesList');
     if (!container) return;
-
-    if (!allVisits || allVisits.length === 0) {
-        container.innerHTML = '<p style="color: var(--text-soft); text-align: center;">Данных пока нет</p>';
+    if (!report.pages.length) {
+        container.innerHTML = '<p class="stats-placeholder">За выбранный период просмотров страниц пока нет.</p>';
         return;
     }
-
-    const pageCounts = {};
-    const pageVisitors = {};
-
-    const pageNames = {
-        'index': 'Главная',
-        'reviews': 'Отзывы',
-        'privacy': 'Политика',
-        'request': 'Заявка'
-    };
-
-    allVisits.forEach(v => {
-        const page = v.page || 'index';
-        pageCounts[page] = (pageCounts[page] || 0) + 1;
-
-        if (v.visitor_id) {
-            if (!pageVisitors[page]) pageVisitors[page] = new Set();
-            pageVisitors[page].add(v.visitor_id);
-        }
-    });
-
-    const sorted = Object.entries(pageCounts).sort((a, b) => b[1] - a[1]);
-    const total = allVisits.length;
-    const maxCount = sorted[0]?.[1] || 1;
-
-    const legend = `
-        <div style="font-size:11px; color:var(--text-soft); margin-bottom:10px; text-align:right;">
-            просмотры / уник. (доля)
-        </div>
-    `;
-
-    container.innerHTML = legend + sorted.map(([page, count]) => {
-        const unique = pageVisitors[page] ? pageVisitors[page].size : 0;
-        const percent = Math.round((count / total) * 100);
-        const barWidth = Math.round((count / maxCount) * 100);
-        const name = pageNames[page] || page;
-
-        return `
-            <div class="analytics-item">
-                <div class="analytics-item__top">
-                    <span class="analytics-item__label">${name}</span>
-                    <span class="analytics-item__value" title="Просмотры / уникальные посетители (доля от всех просмотров)">
-                        ${count} / ${unique} (${percent}%)
-                    </span>
-                </div>
-                <div class="analytics-bar__track">
-                    <div class="analytics-bar__fill" style="width: ${barWidth}%"></div>
-                </div>
-            </div>
-        `;
-    }).join('');
+    const maxViews = Math.max(...report.pages.map(p => p.views), 1);
+    container.innerHTML = '<div class="analytics-list">' + report.pages.map((item, index) => {
+        const name = STAT_PAGE_NAMES[item.page] || item.page;
+        const visitors = Number(item.visitors || 0);
+        return '<div class="analytics-item">' +
+            '<div class="analytics-item__top">' +
+                '<span class="analytics-item__label"><span class="analytics-item__rank">' + (index + 1) + '</span>' + escapeAdminHTML(name) + '</span>' +
+                '<span class="analytics-item__value">' + formatNumber(item.views) + ' <small>просм.</small></span>' +
+            '</div>' +
+            '<div class="analytics-bar__track"><div class="analytics-bar__fill" style="width:' + Math.round(item.views / maxViews * 100) + '%"></div></div>' +
+            '<div class="analytics-item__meta">' + formatNumber(visitors) + ' ' + pluralRu(visitors, 'посетитель', 'посетителя', 'посетителей') + ' · ' + item.share + '% от всех просмотров</div>' +
+        '</div>';
+    }).join('') + '</div>';
 }
 
-function renderTrafficSources(sessionVisits) {
+function renderTrafficSources(report) {
     const container = document.getElementById('trafficSourcesList');
     if (!container) return;
-
-    if (!sessionVisits || sessionVisits.length === 0) {
-        container.innerHTML = '<p style="color: var(--text-soft); text-align: center;">Данных пока нет</p>';
+    if (!report.periodSessions.length) {
+        container.innerHTML = '<p class="stats-placeholder">За выбранный период визитов пока нет.</p>';
         return;
     }
-
-    const sources = {
-        'Напрямую': 0,
-        'Поиск': 0,
-        'VK': 0,
-        'MAX': 0,
-        'Telegram': 0,
-        'Другое': 0
-    };
-
-    sessionVisits.forEach(v => {
-        const ref = (v.referrer || '').toLowerCase();
-
-        if (ref.includes('vk.') || ref.includes('vk.com')) {
-            sources['VK']++;
-        } else if (ref.includes('max') || ref.includes('max.ru')) {
-            sources['MAX']++;
-        } else if (ref.includes('telegram') || ref.includes('t.me')) {
-            sources['Telegram']++;
-        } else if (ref.includes('google') || ref.includes('yandex') || ref.includes('яндекс')) {
-            sources['Поиск']++;
-        } else if (ref) {
-            sources['Другое']++;
-        } else {
-            sources['Напрямую']++;
-        }
-    });
-
-    const sorted = Object.entries(sources).sort((a, b) => b[1] - a[1]);
-    const total = sessionVisits.length;
-    const maxCount = sorted[0]?.[1] || 1;
-
-    container.innerHTML = sorted.map(([source, count]) => {
-        const percent = Math.round((count / total) * 100);
-        const barWidth = Math.round((count / maxCount) * 100);
-
-        return `
-            <div class="analytics-item">
-                <div class="analytics-item__top">
-                    <span class="analytics-item__label">${source}</span>
-                    <span class="analytics-item__value">${count} (${percent}%)</span>
-                </div>
-                <div class="analytics-bar__track">
-                    <div class="analytics-bar__fill" style="width: ${barWidth}%"></div>
-                </div>
-            </div>
-        `;
-    }).join('');
+    const visible = report.sources.filter(s => s.count > 0);
+    container.innerHTML = '<div class="analytics-list">' + visible.map(item => {
+        return '<div class="analytics-item">' +
+            '<div class="analytics-item__top">' +
+                '<span class="analytics-item__label">' + escapeAdminHTML(item.label) + '</span>' +
+                '<span class="analytics-item__value">' + formatNumber(item.count) + ' <small>' + item.share + '%</small></span>' +
+            '</div>' +
+            '<div class="analytics-bar__track"><div class="analytics-bar__fill analytics-bar__fill--source" style="width:' + item.share + '%"></div></div>' +
+        '</div>';
+    }).join('') + '</div>' +
+    '<p class="analytics-footnote">Доля считается от визитов за выбранный период. Переходы внутри сайта источником не считаются.</p>';
 }
 
-function renderWeekdaysChart(sessionVisits) {
+function renderWeekdaysChart(report) {
     const container = document.getElementById('weekdaysChart');
     if (!container) return;
-
-    if (!sessionVisits || sessionVisits.length === 0) {
-        container.innerHTML = '<p style="color: var(--text-soft); text-align: center;">Данных пока нет</p>';
+    if (!report.periodSessions.length) {
+        container.innerHTML = '<p class="stats-placeholder">За выбранный период визитов пока нет.</p>';
         return;
     }
+    const maxCount = Math.max(...report.weekdays.map(d => d.count), 1);
+    container.innerHTML = '<div class="weekdays-chart">' + report.weekdays.map(day => {
+        const height = day.count > 0 ? Math.max(6, Math.round(day.count / maxCount * 100)) : 0;
+        return '<div class="weekday-item" aria-label="' + day.name + ': ' + day.count + '">' +
+            '<div class="weekday-value">' + formatNumber(day.count) + '</div>' +
+            '<div class="weekday-bar-track"><div class="weekday-bar" style="height:' + height + '%"></div></div>' +
+            '<div class="weekday-label">' + day.name + '</div>' +
+        '</div>';
+    }).join('') + '</div>' +
+    '<p class="analytics-footnote">Число визитов по дням недели за выбранный период.</p>';
+}
 
-    const weekdays = [0, 0, 0, 0, 0, 0, 0];
-    const weekdayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-
-    sessionVisits.forEach(v => {
-        const day = new Date(v.visited_at).getDay();
-        weekdays[day]++;
-    });
-
-    const maxCount = Math.max(...weekdays) || 1;
-
-    container.innerHTML = `
-        <div class="weekdays-chart">
-            ${weekdays.map((count, index) => {
-                const height = Math.round((count / maxCount) * 100);
-                return `
-                    <div class="weekday-item">
-                        <div class="weekday-bar" style="height: ${height}%" data-value="${count}"></div>
-                        <div class="weekday-label">${weekdayNames[index]}</div>
-                    </div>
-                `;
-            }).join('')}
-        </div>
-    `;
+function renderStatsQuality(report) {
+    const el = document.getElementById('statsQualityNote');
+    if (!el) return;
+    const notes = [];
+    const intro = 'С 25 декабря 2026 года все публичные страницы учитываются по новым правилам: только видимое время, без фоновых вкладок и роботов. Более ранние данные могли быть неполными — например, заявка и политика тогда не отслеживались.';
+    if (report.quality.legacyPeriodCount > 0) {
+        notes.push('В периоде есть старые записи без признака начала визита (' + formatNumber(report.quality.legacyPeriodCount) + '). Они восстановлены по правилу «пауза больше 30 минут — новый визит».');
+    }
+    if (report.quality.missingVisitorCount > 0) {
+        notes.push('У части старых просмотров (' + formatNumber(report.quality.missingVisitorCount) + ') нет обезличенного ID посетителя — они входят в число просмотров, но не в число уникальных посетителей.');
+    }
+    el.innerHTML = '<p class="stats-quality__method">' + escapeAdminHTML(intro) + '</p>' +
+        (notes.length ? '<p><strong>Как прочитаны старые данные:</strong> ' + notes.map(escapeAdminHTML).join(' ') + '</p>' : '');
+    el.hidden = false;
 }
 
 // ===== 7. УПРАВЛЕНИЕ ЗАЯВКАМИ =====

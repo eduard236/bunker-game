@@ -172,99 +172,114 @@
                     </div>
                 </div>
 
-                <div class="admin-tab" id="tab-stats" style="display:none;">
-    
-    <!-- Карточки со статистикой (4 вместо 6) -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-card__label">Сегодня</div>
-            <div class="stat-card__value" id="statToday">—</div>
-            <div class="stat-card__trend" id="trendToday"></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-card__label">За 7 дней</div>
-            <div class="stat-card__value" id="statWeek">—</div>
-            <div class="stat-card__trend" id="trendWeek"></div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-card__label">За 30 дней</div>
-            <div class="stat-card__value" id="statMonth">—</div>
-            <div class="stat-card__trend" id="trendMonth"></div>
-        </div>
-        <div class="stat-card stat-card--accent">
-            <div class="stat-card__label">Среднее в день</div>
-            <div class="stat-card__value" id="statAvgDay">—</div>
-            <div class="stat-card__hint">за последние 30 дней</div>
-        </div>
-        <div class="stat-card stat-card--new">
-    <div class="stat-card__label">Новые посетители</div>
-    <div class="stat-card__value" id="statNew">—</div>
-    <div class="stat-card__hint">за последние 30 дней</div>
-</div>
-<div class="stat-card stat-card--returning">
-    <div class="stat-card__label">Вернувшиеся</div>
-    <div class="stat-card__value" id="statReturning">—</div>
-    <div class="stat-card__hint">за последние 30 дней</div>
-</div>
-    </div>
-    
-    <!-- График с переключателем периодов -->
-    <div class="admin-card">
-        <div class="admin-card__header">
-            <h2>Посещения</h2>
-            <div class="period-switcher">
-                <button class="period-btn active" data-period="7">7 дней</button>
-                <button class="period-btn" data-period="30">30 дней</button>
-                <button class="period-btn" data-period="90">3 месяца</button>
-            </div>
-        </div>
-        <div class="admin-card__body">
-            <canvas id="visitsChart" height="100"></canvas>
-        </div>
-    </div>
-    
-    <!-- Аналитика: 3 блока в ряд -->
-    <div class="stats-analytics-grid">
-        
-        <!-- Топ страниц -->
-        <div class="admin-card">
-            <div class="admin-card__header">
-                <h2>📄 Топ страниц</h2>
-            </div>
-            <div class="admin-card__body">
-                <div id="topPagesList">
-                    <p style="color: var(--text-soft); text-align: center;">Загрузка...</p>
+                <div class="admin-tab" id="tab-stats">
+                    <div class="stats-intro">
+                        <div class="stats-intro__copy">
+                            <h2 class="stats-intro__title">Посещения сайта</h2>
+                            <p><strong>Визит</strong> — просмотры подряд; пауза больше 30 минут начинает новый визит.</p>
+                            <p><strong>Просмотр</strong> — вкладка была на экране не меньше 1 секунды. Фоновые вкладки, роботы и просмотры сотрудника из админки не учитываются.</p>
+                        </div>
+                        <div class="stats-intro__actions">
+                            <span class="stats-updated" id="statsUpdated"></span>
+                            <button type="button" class="stats-refresh-btn" id="refreshStatsBtn">Обновить</button>
+                        </div>
+                    </div>
+
+                    <div class="stats-status" id="statsStatus" role="status" aria-live="polite"></div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card__label">Визитов сегодня</div>
+                            <div class="stat-card__value" id="statToday">—</div>
+                            <div class="stat-card__trend" id="trendToday"></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__label">Визитов за 7 дней</div>
+                            <div class="stat-card__value" id="statWeek">—</div>
+                            <div class="stat-card__trend" id="trendWeek"></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card__label">Визитов за 30 дней</div>
+                            <div class="stat-card__value" id="statMonth">—</div>
+                            <div class="stat-card__trend" id="trendMonth"></div>
+                        </div>
+                        <div class="stat-card stat-card--accent">
+                            <div class="stat-card__label">Визитов в день</div>
+                            <div class="stat-card__value" id="statAvgDay">—</div>
+                            <div class="stat-card__hint">в среднем за 30 дней</div>
+                        </div>
+                        <div class="stat-card stat-card--new">
+                            <div class="stat-card__label">Новые посетители</div>
+                            <div class="stat-card__value" id="statNew">—</div>
+                            <div class="stat-card__hint">уникальных за 30 дней</div>
+                        </div>
+                        <div class="stat-card stat-card--returning">
+                            <div class="stat-card__label">Вернувшиеся</div>
+                            <div class="stat-card__value" id="statReturning">—</div>
+                            <div class="stat-card__hint">уникальных за 30 дней</div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card stats-chart-card">
+                        <div class="admin-card__header stats-chart-header">
+                            <div>
+                                <h2>Посещения по дням</h2>
+                                <div class="stats-period-caption" id="statsPeriodCaption">Последние 7 дней</div>
+                            </div>
+                            <div class="period-switcher" role="group" aria-label="Период аналитики">
+                                <button type="button" class="period-btn active" data-period="7" aria-pressed="true">7 дней</button>
+                                <button type="button" class="period-btn" data-period="30" aria-pressed="false">30 дней</button>
+                                <button type="button" class="period-btn" data-period="90" aria-pressed="false">90 дней</button>
+                            </div>
+                        </div>
+                        <div class="admin-card__body">
+                            <div class="stats-period-summary" id="visitsPeriodSummary"></div>
+                            <div class="visits-chart-wrap">
+                                <canvas id="visitsChart" role="img" aria-label="График визитов и просмотров по дням"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-analytics-grid">
+                        <div class="admin-card stats-detail-card">
+                            <div class="admin-card__header">
+                                <div>
+                                    <h2>Топ страниц</h2>
+                                    <div class="stats-card-subtitle">Просмотры и уникальные посетители за выбранный период</div>
+                                </div>
+                            </div>
+                            <div class="admin-card__body">
+                                <div id="topPagesList"><p class="stats-placeholder">Загрузка…</p></div>
+                            </div>
+                        </div>
+
+                        <div class="admin-card stats-detail-card">
+                            <div class="admin-card__header">
+                                <div>
+                                    <h2>Источники визитов</h2>
+                                    <div class="stats-card-subtitle">Откуда пришли посетители за выбранный период</div>
+                                </div>
+                            </div>
+                            <div class="admin-card__body">
+                                <div id="trafficSourcesList"><p class="stats-placeholder">Загрузка…</p></div>
+                            </div>
+                        </div>
+
+                        <div class="admin-card stats-detail-card">
+                            <div class="admin-card__header">
+                                <div>
+                                    <h2>По дням недели</h2>
+                                    <div class="stats-card-subtitle">Когда чаще приходят посетители</div>
+                                </div>
+                            </div>
+                            <div class="admin-card__body">
+                                <div id="weekdaysChart"><p class="stats-placeholder">Загрузка…</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-quality" id="statsQualityNote"></div>
                 </div>
-            </div>
-        </div>
-        
-        <!-- Источники трафика -->
-        <div class="admin-card">
-            <div class="admin-card__header">
-                <h2>🌐 Источники</h2>
-            </div>
-            <div class="admin-card__body">
-                <div id="trafficSourcesList">
-                    <p style="color: var(--text-soft); text-align: center;">Загрузка...</p>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Пиковые дни недели -->
-        <div class="admin-card">
-            <div class="admin-card__header">
-                <h2>📅 Дни недели</h2>
-            </div>
-            <div class="admin-card__body">
-                <div id="weekdaysChart">
-                    <p style="color: var(--text-soft); text-align: center;">Загрузка...</p>
-                </div>
-            </div>
-        </div>
-        
-    </div>
-    
-</div>
 
                 <!-- ВКЛАДКА 5: ЗАЯВКИ -->
                 <div class="admin-tab" id="tab-requests" style="display: none;">
@@ -289,6 +304,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/admin-stats.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

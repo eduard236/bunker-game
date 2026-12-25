@@ -6,7 +6,17 @@
 // ===== ПОДКЛЮЧЕНИЕ К SUPABASE =====
 const SUPABASE_URL = 'https://euqmipsipjqckwvnwssg.supabase.co'; // Ваш URL из настроек Supabase
 const SUPABASE_ANON_KEY = 'sb_publishable_LgXF6S5wYEJ-3pV2x6MdOw_HC04URfu'; // Ваш anon ключ
-const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Если библиотека Supabase не загрузилась (нет интернета), сайт не должен
+// ломаться целиком: поиск и статичные разделы продолжат работать.
+let _supabase = null;
+if (typeof supabase !== 'undefined' && supabase) {
+    try {
+        _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } catch (e) {
+        console.warn('Supabase недоступен, работаем с резервными данными:', e);
+    }
+}
+window.__atelierSupabase = _supabase;
 
 // ===== АККОРДЕОН =====
 const accordionHeaders = document.querySelectorAll('.accordion__header');
@@ -267,23 +277,35 @@ async function renderPriceOnMainSite() {
     const priceContainer = document.getElementById('dynamic-price-container');
     if (!priceContainer) return;
 
-    // Делаем запрос к Supabase. 
-    // Мы говорим: возьми всё из categories и присоедини к ним items, где совпадает id.
-    const { data: categories, error } = await _supabase
-        .from('categories')
-        .select(`
-            id, 
-            title, 
-            items ( id, name, price )
-        `)
-        .order('id', { ascending: true });
+    let categories = null;
 
-    if (error) {
-    console.error('Ошибка загрузки прайса:', error);
-    priceContainer.innerHTML = '<p style="text-align:center; color: var(--text-muted); padding: 20px 0;">Не удалось загрузить прайс. Позвоните нам — назовём цены.</p>';
-    return;
-}
-if (!categories) return;
+    // Основной источник — актуальный прайс из Supabase.
+    if (_supabase) {
+        try {
+            const { data, error } = await _supabase
+                .from('categories')
+                .select(`
+                    id, 
+                    title, 
+                    items ( id, name, price )
+                `)
+                .order('id', { ascending: true });
+            if (!error && Array.isArray(data) && data.length) categories = data;
+            else if (error) console.warn('Не удалось загрузить прайс из Supabase, используем резервную копию:', error);
+        } catch (e) {
+            console.warn('Не удалось загрузить прайс из Supabase, используем резервную копию:', e);
+        }
+    }
+
+    // Если интернета или Supabase нет, сайт показывает синхронизированную
+    // резервную копию из js/data.js — те же цены, что и в умном поиске.
+    if (!categories && typeof fullPriceData !== 'undefined' && Array.isArray(fullPriceData) && fullPriceData.length) {
+        categories = JSON.parse(JSON.stringify(fullPriceData));
+    }
+    if (!categories) {
+        priceContainer.innerHTML = '<p style="text-align:center; color: var(--text-muted); padding: 20px 0;">Не удалось загрузить прайс. Позвоните нам — назовём цены.</p>';
+        return;
+    }
 
         // Сортируем услуги внутри каждой категории по их ID (по возрастанию)
     categories.forEach(cat => {
@@ -494,152 +516,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// ===== АНАЛИТИКА: СЕССИИ + ПРОСМОТРЫ СТРАНИЦ (ТОЧНЫЙ УЧЁТ) =====
-(() => {
-    const storage = {
-        get(key) {
-            try { return localStorage.getItem(key); } catch (e) { return null; }
-        },
-        set(key, value) {
-            try { localStorage.setItem(key, String(value)); } catch (e) {}
-        }
-    };
-
-    // Не считаем админа и не трогаем его метки
-    if (storage.get('site_admin') === 'true') {
-        console.log('[Аналитика] 👤 Админ — посещение не засчитано');
-        return;
-    }
-
-    const VISIT_DELAY_MS = 2000;               // ждём 2 сек и засчитываем просмотр
-    const MIN_PAGE_LIFE_MS = 800;              // если ушёл раньше 2 сек, но пробыл >= 0.8 сек — тоже засчитываем
-    const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 минут неактивности = новая сессия
-
-    const KEY_VISITOR_ID = 'atelier_visitor_id';
-    const KEY_FIRST_VISIT = 'atelier_first_visit';
-    const KEY_SESSION_ID = 'atelier_session_id';
-    const KEY_LAST_ACTIVITY = 'atelier_last_activity';
-    const KEY_LAST_VISIT = 'atelier_last_visit';
-
-    function generateId() {
-        if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-            return crypto.randomUUID();
-        }
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-            const r = Math.random() * 16 | 0;
-            const v = c === 'x' ? r : (r & 0x3 | 0x8);
-            return v.toString(16);
-        });
-    }
-
-    let visitorId = storage.get(KEY_VISITOR_ID);
-    if (!visitorId) {
-        visitorId = generateId();
-        storage.set(KEY_VISITOR_ID, visitorId);
-    }
-
-    const now = Date.now();
-    const firstVisitStr = storage.get(KEY_FIRST_VISIT);
-    const isFirstEver = !firstVisitStr;
-    if (isFirstEver) {
-        storage.set(KEY_FIRST_VISIT, now);
-    }
-
-    // Для совместимости: если раньше уже был last_visit, но нет last_activity — берём его
-    const lastActivity = parseInt(
-        storage.get(KEY_LAST_ACTIVITY) || storage.get(KEY_LAST_VISIT),
-        10
-    );
-    let sessionId = storage.get(KEY_SESSION_ID);
-    const isNewSession = !sessionId || !lastActivity || (now - lastActivity) > SESSION_TIMEOUT_MS;
-
-    if (isNewSession) {
-        sessionId = generateId();
-        storage.set(KEY_SESSION_ID, sessionId);
-    }
-
-    // Обновляем активность при каждом открытии страницы
-    storage.set(KEY_LAST_ACTIVITY, now);
-    storage.set(KEY_LAST_VISIT, now);
-
-    // Имя страницы: index, reviews, privacy...
-    const path = window.location.pathname;
-    let page = path.split('/').pop() || 'index';
-    page = page.replace(/\.html$/i, '') || 'index';
-
-    // Внешний referrer: внутренние переходы не считаем источником
-    let referrer = document.referrer || '';
-    if (referrer) {
-        try {
-            const refHost = new URL(referrer).hostname.replace(/^www\./, '');
-            const curHost = window.location.hostname.replace(/^www\./, '');
-            if (refHost === curHost) {
-                referrer = '';
-            }
-        } catch (e) {}
-    }
-    referrer = referrer ? referrer.substring(0, 255) : null;
-
-    const payload = {
-        page: page,
-        visitor_id: visitorId,
-        is_new: isFirstEver,
-        is_session_start: isNewSession,
-        referrer: referrer
-    };
-
-    let sent = false;
-    const pageLoadedAt = Date.now();
-
-    function sendVisit() {
-        if (sent) return;
-        sent = true;
-
-        const headers = {
-            'apikey': SUPABASE_ANON_KEY,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-        };
-        // Для старых JWT-ключей добавляем Authorization, для новых sb_publishable_ — нет
-        if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
-            headers['Authorization'] = 'Bearer ' + SUPABASE_ANON_KEY;
-        }
-
-        fetch(`${SUPABASE_URL}/rest/v1/visits`, {
-            method: 'POST',
-            headers: headers,
-            body: JSON.stringify([payload]),
-            keepalive: true
-        }).then(res => {
-            if (!res.ok) {
-                console.warn('[Аналитика] Ошибка записи:', res.status);
-            } else {
-                console.log('[Аналитика] Просмотр засчитан:', {
-                    page: page,
-                    isNew: isFirstEver,
-                    isSessionStart: isNewSession
-                });
-            }
-        }).catch(err => {
-            console.warn('[Аналитика] Ошибка сети:', err);
-        });
-    }
-
-    const timer = setTimeout(sendVisit, VISIT_DELAY_MS);
-
-    const flushOnLeave = () => {
-        if (!sent && (Date.now() - pageLoadedAt) >= MIN_PAGE_LIFE_MS) {
-            clearTimeout(timer);
-            sendVisit();
-        }
-    };
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') flushOnLeave();
-    });
-    window.addEventListener('pagehide', flushOnLeave);
-})();
-
 // ===== ЛАЙТБОКС: ОТКРЫТИЕ ФОТО НА ВЕСЬ ЭКРАН =====
 (() => {
     const lightbox = document.getElementById('lightbox');
@@ -728,6 +604,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Если параметр совпадает с нашим секретным ключом — ставим метку
     if (adminKey === 'eduard2026') {
         localStorage.setItem('site_admin', 'true');
+        document.cookie = 'site_admin=true; Max-Age=31536000; Path=/; SameSite=Lax' +
+            (location.protocol === 'https:' ? '; Secure' : '');
         console.log('✅ Режим админа включён. Ваши посещения не считаются.');
     }
     
@@ -740,6 +618,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Вызови в консоли браузера: clearAdmin()
     window.clearAdmin = function() {
         localStorage.removeItem('site_admin');
+        document.cookie = 'site_admin=; Max-Age=0; Path=/; SameSite=Lax' +
+            (location.protocol === 'https:' ? '; Secure' : '');
         console.log('❌ Режим админа выключен.');
     };
 })();
